@@ -1,6 +1,7 @@
 This page collects literature values for the liquid properties of Step 4 (molasses) and records where each number comes from.
-The values in `scripts/set_step.sh` are still placeholders of plausible magnitude; this page is the basis for replacing them.
-Nothing on this page has been applied to the case yet.
+It was written to replace the placeholder values of plausible magnitude that `scripts/set_step.sh` used for Step 4.
+The values in the last section were applied to [`scripts/set_step.sh`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ed1fc7dfc4d02d08e120491a110c1a723413210b/scripts/set_step.sh#L78-L108) on 2026-11-27 (branch `feature/molasses-properties`, [commit ed1fc7d](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ed1fc7dfc4d02d08e120491a110c1a723413210b)).
+Step 4 has not been re-run with them yet.
 
 The survey was done on 2026-11-27.
 Each reference at the end says whether it was read in full, read in part, or only cited through another source.
@@ -9,16 +10,17 @@ Tabulated values were computed from the formulas on this page.
 ## In short
 
 - **No source describes the 1919 molasses itself.** It was cane blackstrap (final) molasses, stored for distillation into industrial alcohol. Its dry substance, purity and viscosity were not published. All values below are for cane final molasses in general.
-- **Viscosity is the dominant uncertainty.** Correlations and measurements for final molasses give roughly 10–70 Pa s at 20 °C and 20–200 Pa s at 10 °C, depending mainly on the dry substance. The placeholder `mu0 = 5 Pa s` (at 20 °C) is at or below the low end.
-- **The temperature dependence is better constrained.** Sharp, Kennedy & Rubinstein (2016) report that cooling blackstrap molasses from 10 to 0 °C triples its viscosity. In the solver's Andrade law this is B ≈ 8.5 × 10³ K, about 15 % below the placeholder `B = 1.0e4 K`.
-- **Density, specific heat and conductivity are known to about 10 %.** Sugar-industry correlations give ρ ≈ 1430 kg/m³, Cp ≈ 2.0–2.1 kJ/kg/K and κ ≈ 0.30–0.32 W/m/K at 80 % solids and 0–20 °C. The placeholders for Cp (2300) and κ (0.35) are 10–15 % too high.
+- **Viscosity is the dominant uncertainty.** Correlations and measurements for final molasses give roughly 10–70 Pa s at 20 °C and 20–200 Pa s at 10 °C, depending mainly on the dry substance. The former placeholder `mu0 = 5 Pa s` (at 20 °C) was at or below the low end.
+- **The temperature dependence is better constrained.** Sharp, Kennedy & Rubinstein (2016) report that cooling blackstrap molasses from 10 to 0 °C triples its viscosity. In the solver's Andrade law this is B ≈ 8.5 × 10³ K, about 15 % below the former placeholder `B = 1.0e4 K`.
+- **Density, specific heat and conductivity are known to about 10 %.** Sugar-industry correlations give ρ ≈ 1430 kg/m³, Cp ≈ 2.0–2.1 kJ/kg/K and κ ≈ 0.30–0.32 W/m/K at 80 % solids and 0–20 °C. The former placeholders for Cp (2300) and κ (0.35) were 10–15 % too high.
 - **Surface tension does not matter on this mesh.** The capillary length is about 2 mm, far below the 0.5 m cells.
-- **The initial molasses temperature of 20 °C is probably too warm.** Sharp et al. state that the molasses was about 5 °C warmer than the air, and the air reached 6 °C that day. That points to about 10 °C.
+- **The former initial molasses temperature of 20 °C was probably too warm.** Sharp et al. state that the molasses was about 5 °C warmer than the air, and the air reached 6 °C that day. That points to about 10 °C.
 
 ## What the solver needs
 
 The liquid is phase 1 (`water` in `constant/transportProperties`) in all steps.
-The Step 4 values are set by `scripts/set_step.sh`, and the initial temperatures by `system/setFieldsDict`.
+`scripts/set_step.sh` sets the values per step, including the initial liquid temperature (`liquidT` in `system/setFieldsDict`).
+The table lists the former placeholders, which this survey replaced.
 The viscosity follows the Andrade (Arrhenius) law of `interThermalFoam`:
 
 ```math
@@ -26,16 +28,16 @@ The viscosity follows the Andrade (Arrhenius) law of `interThermalFoam`:
 \qquad B = \frac{E_a}{R}
 ```
 
-| Entry | Placeholder | Role | Effect on Step 4 |
+| Entry | Former placeholder | Role | Effect on Step 4 |
 |---|---|---|---|
-| `MOLASSES_MU0` | 5.0 Pa s | μ at T0 | Dominant: sets the Reynolds number of the column and of the thin layer |
+| `MOLASSES_MU0_LOW`, `_CENTRAL`, `_HIGH` (formerly `MOLASSES_MU0`) | 5.0 Pa s | μ at T0 | Dominant: sets the Reynolds number of the column and of the thin layer |
 | `MOLASSES_B` | 1.0e4 K | Temperature sensitivity of μ | Sets how much cooling thickens the liquid |
-| `T_REF` (T0) | 293.15 K | Reference temperature of `mu0` | Only a convention: `mu0` must be the viscosity at this temperature |
+| `MOLASSES_T0` (formerly `T_REF`, shared by all steps) | 293.15 K | Reference temperature of `mu0` | Only a convention: `mu0` must be the viscosity at this temperature |
 | `MOLASSES_RHO` | 1400 kg/m³ | Density | Enters through ν = μ/ρ and ρCp; the inviscid collapse does not depend on it |
 | `MOLASSES_CP` | 2300 J/kg/K | Specific heat | Heat capacity ρCp of the liquid |
 | `MOLASSES_KAPPA` | 0.35 W/m/K | Thermal conductivity | Conduction into the liquid |
 | `MOLASSES_SIGMA` | 0.075 N/m | Surface tension | Negligible at Δ = 0.5 m |
-| Liquid T in `setFieldsDict` | 293.15 K | Initial liquid temperature | Together with T0 and B, sets the viscosity at the start |
+| `MOLASSES_TINIT` (`liquidT`) | 293.15 K | Initial liquid temperature | Together with T0 and B, sets the viscosity at the start |
 
 ## The Boston molasses
 
@@ -60,7 +62,7 @@ The record has no hourly values, so the temperature at 12:40 pm is not known; it
 Fishwick (2018) states "the temperatures existing at the Boston Flood (about -16⁰C)".
 This matches the minimum of 12 January, three days earlier, not the day of the flood.
 The case uses air at 277.15 K (4 °C), which fits the day.
-With "about 5 degrees Celsius" warmer molasses, the liquid would start near 10 °C, not at the 20 °C of the case.
+With "about 5 degrees Celsius" warmer molasses, the liquid would start near 10 °C, not at the former 20 °C.
 
 ## Sugar-industry terms
 
@@ -185,7 +187,7 @@ Moved to 10 °C with B = 8.5 × 10³ K (factor 7.2) and to γ̇ = 10 s⁻¹ (fac
 | Broadfoot & Steindl, DS 76–80 %, P 35–40 %, γ̇ = 10 s⁻¹ | 20–206 | 8.5–68 |
 | Broadfoot & Steindl, DS 78 %, P 40 %, γ̇ = 10 s⁻¹ (matches Sharp et al.'s factor of 3) | 54 | 21 |
 | Shah (2017), ~81 Brix, moved from 30 °C with B = 8.5e3 K | 48–129 | — |
-| Placeholder (μ0 = 5 Pa s at 20 °C, B = 1.0e4 K) | 17 | 5 |
+| Former placeholder (μ0 = 5 Pa s at 20 °C, B = 1.0e4 K) | 17 | 5 |
 
 A central estimate is μ ≈ 55 Pa s at 10 °C, equivalent to μ0 ≈ 20 Pa s at T0 = 20 °C with B = 8.5 × 10³ K.
 The uncertainty is about a factor of 3 either way, because the solids content of the 1919 molasses is unknown.
@@ -284,24 +286,25 @@ With ρ = 1430 kg/m³ and U = 20 m/s, the Reynolds number ρUh/μ is:
 - about 1.7 × 10⁴ (μ = 20 Pa s) and 6 × 10³ (μ = 55 Pa s) for the 12 m column, so the collapse stays inertia-dominated;
 - about 700 and 260 for a 0.5 m layer, so the thin-layer stage is viscous.
 
-## Candidate values for Step 4
+## Values for Step 4
 
-These are proposals.
-They have not been applied to `scripts/set_step.sh` or the case.
+These values are in [`scripts/set_step.sh`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ed1fc7dfc4d02d08e120491a110c1a723413210b/scripts/set_step.sh#L78-L108) since commit ed1fc7d.
+The water steps (1–3) keep T0 = initial T = 293.15 K.
 
-| Entry | Placeholder | Candidate | Plausible range | Basis |
+| Entry | Former placeholder | Value | Plausible range | Basis |
 |---|---|---|---|---|
 | Initial liquid T | 293.15 K | 283.15 K | — | Air plus ~5 °C (Sharp et al.); air max 6.1 °C on the day |
-| `T_REF` (T0) | 293.15 K | 283.15 K | — | Optional: makes `mu0` the viscosity at the initial temperature |
-| `MOLASSES_MU0` at T0 = 283.15 K | — | 55 Pa s | 20–200 Pa s | Broadfoot & Steindl at DS 78 %, γ̇ = 10 s⁻¹; Shah (2017) |
-| `MOLASSES_MU0` at T0 = 293.15 K | 5.0 Pa s | 20 Pa s | 8–70 Pa s | Same, at 20 °C |
+| T0 (`MOLASSES_T0`) | 293.15 K | 283.15 K | — | Equal to the initial temperature, so `mu0` is the viscosity at the start |
+| μ0 at T0 = 283.15 K | 5.0 Pa s at 293.15 K | low 20, central 55, high 200 Pa s | 20–200 Pa s | Broadfoot & Steindl at γ̇ = 10 s⁻¹ and DS 76 / 78 / 80 %; Shah (2017) |
 | `MOLASSES_B` | 1.0e4 K | 8.5e3 K | 7e3–1.2e4 K | Sharp et al.; Broadfoot & Steindl at DS 76–82 % |
 | `MOLASSES_RHO` | 1400 kg/m³ | 1430 kg/m³ | 1400–1470 kg/m³ | Rouillard, Bx 75–85 at 10 °C |
 | `MOLASSES_CP` | 2300 J/kg/K | 2050 J/kg/K | 1950–2200 J/kg/K | Janovskii & Archangelskii / Rouillard; Hugot |
 | `MOLASSES_KAPPA` | 0.35 W/m/K | 0.31 W/m/K | 0.29–0.33 W/m/K | Watson; Bosworth |
 | `MOLASSES_SIGMA` | 0.075 N/m | 0.075 N/m | below 0.072 to 0.085 N/m | No effect at this mesh |
 
-Because μ0 is uncertain by a factor of about 3, a sensitivity run at both ends of its range is more informative than any single value.
+Because μ0 is uncertain by a factor of about 3, Step 4 has three variants, selected with `MOLASSES_MU=low|central|high` (default `central`).
+B and the other properties are the same in all three; B hardly matters until cooling is resolved.
+At 20 °C the three variants correspond to about 7, 20 and 70 Pa s.
 
 ## Open points
 
