@@ -5,3 +5,4 @@ These pages hold background and design notes that are too long for the README: t
 ## Pages
 
 - [[VOF interface capturing|VOF-interface-capturing]]: VOF, MULES, interface compression (`cAlpha`) and isoAdvector, and why the case uses `cAlpha 0.5`
+- [[Molasses properties|Molasses-properties]]: literature values and sources for the Step 4 molasses properties (viscosity and its temperature dependence, density, specific heat, conductivity, surface tension), and candidate values for `scripts/set_step.sh`
