@@ -8,6 +8,7 @@ These pages hold background and design notes that are too long for the README: t
 - [[Molasses properties|Molasses-properties]]: literature values and sources for the Step 4 molasses properties (viscosity and its temperature dependence, density, specific heat, conductivity, surface tension), and candidate values for `scripts/set_step.sh`
 - [[Spreading stage|Spreading-stage]]: Step 5, the spreading of the molasses after the wave stage, against Huppert's (1982) viscous current: three 600 s runs, a mesh check, and the air trapped under the current
 - [[Cooling column inputs|Cooling-column-inputs]]: inputs of the 1D cooling column (#9) and their sources: the time and the weather of the flood (the clock of 1919 included), the summer comparison day, the terms of the surface energy balance, the surface of the molasses and the ground under it
+- [[Why convection coefficients differ|Why-convection-coefficients-differ]]: why the correlations for the convective coefficient of a surface in the wind differ by a factor of three, and which forms the cooling column uses
 
 ## Decision records
 
