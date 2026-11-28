@@ -7,3 +7,9 @@ These pages hold background and design notes that are too long for the README: t
 - [[VOF interface capturing|VOF-interface-capturing]]: VOF, MULES, interface compression (`cAlpha`) and isoAdvector, and why the case uses `cAlpha 0.5`
 - [[Molasses properties|Molasses-properties]]: literature values and sources for the Step 4 molasses properties (viscosity and its temperature dependence, density, specific heat, conductivity, surface tension), and candidate values for `scripts/set_step.sh`
 - [[Spreading stage|Spreading-stage]]: Step 5, the spreading of the molasses after the wave stage, against Huppert's (1982) viscous current: three 600 s runs, a mesh check, and the air trapped under the current
+
+## Decision records
+
+Architecture decision records (ADRs) keep the options that were weighed and why one was chosen.
+
+- [[ADR-0001: Cooling check with a 1D column|ADR-0001-Cooling-check-with-a-1D-column]]: check the cooling of the molasses over hours with a 1D column model, not with long coarse VOF runs (2026-11-28)
