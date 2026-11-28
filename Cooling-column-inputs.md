@@ -1,6 +1,7 @@
 This page collects the inputs of the 1D cooling column of [#9](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/9) and where each one comes from: the time and the weather of the flood, the summer comparison day, the terms of the surface energy balance, the surface of the molasses, and the ground.
 Why the column exists is recorded in [[ADR-0001|ADR-0001-Cooling-check-with-a-1D-column]].
 This page records the survey; the values the column uses, decided in #9, are listed under [Values adopted for the column](#values-adopted-for-the-column).
+The results of the runs are on [[Cooling column results|Cooling-column-results]].
 
 The survey was done on 2026-11-28 with AI assistance.
 Every number on this page was compared again with its source (scan, PDF text or data file) before it was written here; numbers computed here are marked as such.
