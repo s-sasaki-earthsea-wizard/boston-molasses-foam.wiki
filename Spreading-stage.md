@@ -1,10 +1,10 @@
 This page records the evaluation of Step 5, the spreading of the molasses after the dam-break wave.
-Step 4 stops at 20 s because the layer is then only one or two cells thick on its 0.5 m mesh (README, [Known limitations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/README.md#known-limitations)); Step 5 continues on a longer domain with cells that are ten times thinner near the bottom.
+Step 4 stops at 20 s because the layer is then only one or two cells thick on its 0.5 m mesh (README, [Known limitations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/README.md#known-limitations)); Step 5 continues on a longer domain with cells that are ten times thinner near the bottom.
 
 **Status (2026-11-28).**
 The three viscosity variants ran to 600 s on the Step 5 mesh, and the central variant ran to 120 s on a coarser mesh as a mesh check.
 The runs are those of `make run-step5` at [commit ac3e70a](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82) on branch `feature/step5-spreading` ([PR #5](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/5)).
-Numbers and figures come from `post/metrics.py` at [commit f6f7fb6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec), after the review of PR #5, unless a section says otherwise; the case and the solver are the same at both commits.
+Numbers and figures come from `post/metrics.py` at [commit 7ff074b](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/7ff074b7567de22f2f024e62f7a9cef74bb2864f), after the review of PR #5 and the merge of the review fixes of #4, unless a section says otherwise; the case and the solver are the same at both commits.
 
 The first version of this page (coarse mesh only) compared the simulated front with Huppert's nose x_N and read the film check without the air under the current; both are corrected below.
 The review of PR #5 found that the film check's "wall shear" was a ratio of shear rates, not of stresses, and that the depth figure cut Huppert's profiles at the top; both are corrected too.
@@ -25,7 +25,7 @@ The review of PR #5 found that the film check's "wall shear" was a ratio of shea
 
 ## Setup
 
-`scripts/set_step.sh 5` switches the domain, the mesh and the run length ([`scripts/set_step.sh` L170–L191](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/scripts/set_step.sh#L170-L191), [`case/system/blockMeshDict` L18–L35](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/case/system/blockMeshDict#L18-L35)).
+`scripts/set_step.sh 5` switches the domain, the mesh and the run length ([`scripts/set_step.sh` L170–L191](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/scripts/set_step.sh#L170-L191), [`case/system/blockMeshDict` L18–L35](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/case/system/blockMeshDict#L18-L35)).
 The liquid properties are those of Step 4, with the same three viscosity variants.
 
 | | Steps 1–4 | Step 5 | Step 5 mesh check (`MESH_REFINE=0.5`) |
@@ -53,7 +53,7 @@ make metrics METRICS_DIRS="case-step5-central case-step5-central-coarse" \
     METRICS_ARGS="--front-at 30 60 120 --huppert --profiles mesh-check-profiles.svg --profile-times 10 30 120"
 ```
 
-The front is defined as in Step 4: the last column whose liquid depth h = Σ α Δy is at least 0.25 m ([`post/metrics.py` L46](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/post/metrics.py#L46)).
+The front is defined as in Step 4: the last column whose liquid depth h = Σ α Δy is at least 0.25 m ([`post/metrics.py` L46](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/post/metrics.py#L49)).
 On the graded meshes, Δy is the height of each cell.
 
 ## Reference: Huppert's viscous current
@@ -85,7 +85,7 @@ I = \int_0^1 (1-s^2)^{1/3}\,\mathrm{d}s = \frac{\sqrt{\pi}\,\Gamma(4/3)}{2\,\Gam
 ```
 
 The paper itself was not read for this page.
-The solution above was derived here, and [`post/analytic.py` L74–L146](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/post/analytic.py#L74-L146) implements it.
+The solution above was derived here, and [`post/analytic.py` L74–L146](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/post/analytic.py#L74-L146) implements it.
 As a check, the implemented profile integrates to 144.00 m² for A = 144 m² at 30, 120 and 600 s.
 
 The solution assumes:
@@ -123,9 +123,9 @@ All comparisons on this page use x_{0.25}, called Huppert's front below.
 | Front at x = 100 / 200 / 300 m [s] | 6 / 16 / 105 | 7 / 28 / – | 9 / 587 / – |
 | Front at t = 30 / 120 / 300 / 600 s [m] | 266.2 / 301.8 / 314.8 / 328.8 | 202.2 / 228.2 / 246.8 / 265.8 | 144.2 / 164.8 / 182.2 / 200.8 |
 | Front / Huppert's front at the same times | 1.64 / 1.42 / 1.25 / 1.15 | 1.52 / 1.31 / 1.18 / 1.12 | 1.40 / 1.21 / 1.12 / 1.08 |
-| Growth exponent d ln x / d ln t, 300–600 s; Huppert's front ([L325](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/post/metrics.py#L325)) | 0.063; 0.178 | 0.107; 0.188 | 0.138; 0.195 |
+| Growth exponent d ln x / d ln t, 300–600 s; Huppert's front ([L325](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/post/metrics.py#L347)) | 0.063; 0.178 | 0.107; 0.188 | 0.138; 0.195 |
 | Depth at the wall at 600 s; Huppert [m] | 0.49; 0.57 | 0.64; 0.70 | 0.86; 0.91 |
-| Largest deviation of the liquid area [m²] | 0.038 | 0.016 | 0.010 |
+| Largest deviation of the liquid area (unclipped α) [m²] | 0.038 | 0.016 | 0.0075 |
 | Max cooling of liquid cells (α > 0.99) [K] | 0.015 (μ +0.15 %) | 0.013 (μ +0.14 %) | 0.015 (μ +0.16 %) |
 | Max first-cell wall shear [Pa] | 2.8·10³ | 4.5·10³ | 8.8·10³ |
 
@@ -134,12 +134,12 @@ The first 120 s of these runs are identical to those of separate 120 s runs with
 ![Front position against time over 600 s for the low, central and high molasses: after the wave stage the fronts creep, ahead of Huppert's viscous fronts at the same depth and approaching them](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/step5/fronts-600s.svg)
 
 *Front position of the Step 5 runs against Ritter's frictionless front and Huppert's viscous front at a depth of 0.25 m (dotted, from 5 s).
-The figure is `docs/media/fronts-step5.svg` of commit f6f7fb6.*
+The figure is `docs/media/fronts-step5.svg` of commit 7ff074b.*
 
 ![Depth profiles at 30, 120, 300 and 600 s: nearly flat layers at first; by 600 s the central and high profiles are close to Huppert's, the low one is still flatter and longer](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/step5/profiles-600s.svg)
 
 *Depth profiles h(x) of the Step 5 runs against Huppert's profiles of the same area (dotted).
-The figure is `docs/media/profiles-step5.svg` of commit f6f7fb6.*
+The figure is `docs/media/profiles-step5.svg` of commit 7ff074b.*
 
 **The wave stage agrees with Step 4.**
 The front speeds over 3–8 s lie within 0.6 m/s of those of Step 4 on its 0.5 m mesh, and the central one (12.3 m/s) lies between those of Step 4 central on its 0.5 m and 0.25 m meshes (12.9 and 12.1 m/s).
@@ -183,12 +183,12 @@ Under the body of the current (columns at least 0.25 m deep and at least 20 m fr
 | Central | 0.52; 2.5 | 0.53; 2.5 | 0.52; 2.5 | 0.53; 2.4 | 0.56; 2.3 | 0.84; 2.2 | 0.89; 1.9 |
 | High | 0.34; 3.4 | 0.35; 3.4 | 0.38; 3.2 | 0.40; 3.2 | 0.44; 3.2 | 0.52; 3.0 | 0.63; 2.9 |
 
-Medians over the body columns, from the `bed at` rows of `post/metrics.py` ([`FilmCheck` L78–L133](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/post/metrics.py#L78-L133)).
+Medians over the body columns, from the `bed at` rows of `post/metrics.py` ([`FilmCheck` L78–L133](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/post/metrics.py#L81-L136)).
 "Air below the surface" is Σ (1 − α) Δy over the cells below the top liquid cell (α ≥ 0.5), so it counts air anywhere inside the current.
 The air in the first cell alone is Δy₁ (1 − α₁): 1.3, 2.2 and 2.8 cm at 120 s (low, central, high), against 1.6, 2.3 and 3.2 cm below the surface.
 
 **It acts as a slip layer.**
-The viscosity of a cell is α-weighted, μ = α μ_liquid + (1 − α) μ_air ([`updateViscosity.H` L36](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/solver/interThermalFoam/updateViscosity.H#L36)), so a first cell with α ≈ 0.5 has about half the viscosity of the liquid above it.
+The viscosity of a cell is α-weighted, μ = α μ_liquid + (1 − α) μ_air ([`updateViscosity.H` L36](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/solver/interThermalFoam/updateViscosity.H#L36)), so a first cell with α ≈ 0.5 has about half the viscosity of the liquid above it.
 In the central run at 120 s and x ≈ 100 m, the first cell has α = 0.60 and moves 1.9 times faster than the half-parabola of the same depth and mean velocity; the next two cells move 1.4 and 1.2 times faster, and the liquid above follows the half-parabola within about 10 % (session script, not in the repository).
 A layer of thickness Δy₁ with viscosity α μ is equivalent to a slip length b ≈ Δy₁ (1/α − 1): 1.8, 3.9 and 6.3 cm at 120 s.
 A film with slip length b carries 1 + 3b/h times the flux of a no-slip film, here 1.11, 1.17 and 1.20; the film check below measures 0.99, 1.25 and 1.25.
@@ -213,7 +213,7 @@ A 2 cm bubble rises through the central molasses at about 6 mm/s (Stokes), so en
 ## Is the body a viscous film?
 
 A lubrication flow has a half-parabolic velocity profile, so its depth h and mean velocity ū fix the wall shear rate 3ū/h, the wall stress 3μū/h and the surface velocity 3ū/2.
-The check compares the body columns with this profile and reports medians over them ([`film_check` L269–L322](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/post/metrics.py#L269-L322)).
+The check compares the body columns with this profile and reports medians over them ([`film_check` L269–L322](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/post/metrics.py#L291-L344)).
 The first-cell shear rate is u₁ / (Δy₁/2); the first-cell stress multiplies it by the mixture viscosity of that cell, α μ_liquid(T) + (1 − α) μ_air, as the solver does, and is compared with 3μ₀ū/h.
 Both are first-cell estimates at the cell centre.
 It also compares the simulated flux q = Σ α u Δy with the lubrication flux −g h³ ∂h/∂x / 3ν, with the slope fitted over ±10 m.
@@ -260,7 +260,7 @@ The times and the CPU time of the Step 5 mesh are those of a separate 120 s run,
 ![Depth profiles of the central molasses at 10, 30 and 120 s on the Step 5 mesh and on a mesh twice as coarse: the bodies agree, the coarse front runs a few metres ahead](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/step5/mesh-check-profiles.svg)
 
 *Depth profiles of `case-step5-central` (solid) and `case-step5-central-coarse` (dashed) against Huppert's profile (dotted).
-Made with the second `make metrics` command under [Setup](#setup) and `post/metrics.py` of commit f6f7fb6.*
+Made with the second `make metrics` command under [Setup](#setup) and `post/metrics.py` of commit 7ff074b.*
 
 The coarse front runs 6–8 m (3–4 %) ahead at 30–120 s; the bodies and the depth at the wall agree.
 The arrival at 200 m differs by 4 s only because the front is then slow.
@@ -269,11 +269,13 @@ This is small against the spread of the viscosity variants (165–302 m at 120 s
 
 ## Liquid area
 
-The liquid area deviates from 144 m² by at most 0.038, 0.016 and 0.010 m² (low, central, high), i.e. by at most 0.03 %.
-No written time step has α > 10⁻³ in the outlet column, so `post/metrics.py` reports no outflow.
-In the low run (session script on its first 120 s, not in the repository), about 0.009 m² is lost before 50 s while the outlet column holds no liquid (α < 10⁻⁴⁰), presumably through the bounding of α, which was not traced.
+The liquid area, integrated from the α the solver wrote, deviates from 144 m² by at most 0.038, 0.016 and 0.0075 m² (low, central, high), i.e. by at most 0.03 %.
+Until the merge of #4, `post/metrics.py` integrated α clipped to [0, 1]; that gave 0.010 m² for the high run, because the clipping removes a net 0.0028 m² of overshoot (α > 1) by 600 s.
+No written time has α > 10⁻³ in the outlet column, so `post/metrics.py` reports no outlet wetting time, and the volume check covers all written times.
+In the low run, 0.0087 m² is lost by 50 s while the outlet column holds no liquid (α < 10⁻¹⁰⁰), the same with the unclipped and the clipped α (session script, not in the repository).
+It presumably comes from the bounding of α in the solver, which was not traced.
 From about 60 s on, traces of α ≈ 10⁻⁴ reach the outlet column and leave, about 0.015 m² by 120 s.
-They belong to the numerical film that the air drags ahead of the front (README, [Reference runs](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/f6f7fb6f9ae3434aa7ff8e237a3abef118aea7ec/README.md#reference-runs)).
+They belong to the numerical film that the air drags ahead of the front (README, [Reference runs](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/README.md#reference-runs)).
 
 ## Cost and run length
 
@@ -293,7 +295,7 @@ Each run writes 601 compressed time directories, 2.9 GB.
 
 - The cause of the trapped air at the bottom, and whether a mitigation is worth it (a thin pre-wetting film, isoAdvector, flatter or squarer bottom cells): [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6).
 - The jump of the high-viscosity front at 53 s, its stepped tail and the ripples in the bodies.
-- The outflow threshold of `post/metrics.py` (α > 10⁻³) misses the traces that reach the outlet.
+- The outlet-column threshold of `post/metrics.py` (α > 10⁻³, `outlet_wetting_time`) misses the traces that reach the outlet, and the flux through the outlet is not measured.
 - Cooling-driven thickening is not computed: the liquid cells cool by at most 0.015 K within 600 s; the tasks before computing it are in [#7](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/7).
 - Step 5 is a 2D slice; the real flood spread in three dimensions.
 
