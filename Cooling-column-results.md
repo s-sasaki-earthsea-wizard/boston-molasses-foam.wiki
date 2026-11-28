@@ -1,16 +1,19 @@
 Results of the 1D cooling column of [#9](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/9): a layer of molasses at rest on the street, from the collapse at 12:40 EST for 12 h, on 15 January 1919 and on 15 July.
 The inputs and their sources are on [[Cooling column inputs|Cooling-column-inputs]]; the choice of the convection forms, on [[Why convection coefficients differ|Why-convection-coefficients-differ]]; why a 1D column, in [[ADR-0001|ADR-0001-Cooling-check-with-a-1D-column]].
 
-All numbers and figures on this page come from `make cooling-runs` at [`f01febf`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/f01febfc0df12fcd1c3c31bc67ca2cce0fa68cc8/cooling), committed in [`abe9784`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/abe97849d06c7c13f863ea4ba45c859fff3290de/docs/cooling/summary.json) (`docs/cooling/summary.json` and `docs/media/cooling-*.svg`).
+All numbers and figures on this page come from `make cooling-runs` at [`3671e3f`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/3671e3f7c17df51885d283c09a930b6393f13bc6/cooling), committed in [`7145e20`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7145e205cbc07cff7d7e797cec9b1e2dc4e96d58/docs/cooling/summary.json) (`docs/cooling/summary.json` and `docs/media/cooling-*.svg`), rounded from the unrounded results.
 The figures here are copies of those files.
+What changed since the first version of this page is under [Revisions](#revisions).
 
 ## In short
 
-- **The street stiffens the bottom of the molasses at once, and that is what sets January apart.** The molasses at the granite takes 4.1 °C on contact in January, so its viscosity doubles (×2.15); in July the bottom stiffens by ×1.61.
-- **The clear sky stiffens the surface after sunset, in both seasons.** On a thick layer the surface viscosity doubles 42 min after sunset in January and 2 h 44 min after sunset in July.
-- **Only thin layers thicken as a whole during the evening of 15 January.** The flow-weighted viscosity of a 2 cm layer doubles at 16:27, of 5 cm at 17:33, of 10 cm at 20:39; layers of 20 cm and more reach ×1.70 at most within 12 h. In July no layer doubles within 12 h.
+- **The street stiffens the bottom of the molasses at once, and that is what sets January apart.** The molasses at the granite takes 4.1 °C on contact in January, so its viscosity doubles (×2.15); in July the bottom stiffens by ×1.62.
+- **The clear sky stiffens the surface after sunset, in both seasons.** On a thick layer the surface viscosity doubles 43 min after sunset in January and 2 h 44 min after sunset in July.
+- **Only thin layers thicken as a whole during the evening of 15 January.** The flow-weighted viscosity of a 2 cm layer doubles at 16:27, of 5 cm at 17:33, of 10 cm at 20:39; layers of 20 cm and more reach ×1.70 at most within 12 h.
+  In the July base runs no layer doubles within 12 h, but a 2 cm layer does with a ground of 21 °C instead of 24 °C (at 23:20) or with a street of concrete or of granite only: whether thin layers double in July depends on the ground assumed.
 - **In absolute terms the two days differ by more than a factor of ten.** The central molasses of Steps 4–5 starts at 48 Pa s in January and 6.7 Pa s in July; a 5 cm layer reaches about 170 and 12 Pa s by 00:40.
-- **The ground is the uncertain input that matters.** Over the range of the January ground temperature (−0.5 to 5 °C) the flow-weighted viscosity of 10 cm at 18:40 spans ×1.40–×1.87 (base ×1.73); the convection forms, McAdams as an upper bound included, move it by less than 1 %.
+- **The ground is the uncertain input that matters.** Over the range of the January ground temperature (−0.5 to 5 °C) the flow-weighted viscosity of 10 cm at 18:40 spans ×1.40–×1.87 (base ×1.72); in January the convection forms, McAdams as an upper bound included, move it by less than 1 %.
+  In July the wind, the cloud and the convection forms move it by 3–8 %.
 - The APS hypothesis (cooling after sunset thickened the molasses, ADR-0001) holds in this model for the surface and for layers of a few centimetres, but not for the body of layers of 20 cm and more within the evening.
 
 ## Runs
@@ -54,13 +57,18 @@ Flow-weighted viscosity of the base runs:
 |---|---|---|---|---|---|---|---|---|
 | 2 cm | ×1.60 | ×2.78 | ×4.20 | 16:27 | ×0.44 | ×0.83 | ×1.92 | — |
 | 5 cm | ×1.47 | ×2.30 | ×3.48 | 17:33 | ×0.58 | ×0.80 | ×1.74 | — |
-| 10 cm | ×1.41 | ×1.73 | ×2.54 | 20:39 | ×0.89 | ×0.85 | ×1.38 | — |
+| 10 cm | ×1.41 | ×1.72 | ×2.55 | 20:39 | ×0.89 | ×0.85 | ×1.38 | — |
 | 20 cm | ×1.31 | ×1.42 | ×1.70 | — | ×1.12 | ×1.09 | ×1.17 | — |
 | 50 cm | ×1.14 | ×1.19 | ×1.27 | — | ×1.09 | ×1.11 | ×1.15 | — |
 | 1 m | ×1.07 | ×1.10 | ×1.14 | — | ×1.05 | ×1.06 | ×1.09 | — |
 
+- Within the 10 minutes of the VOF runs, the flow-weighted viscosity of a layer at rest rises to ×1.50 (2 cm), ×1.31 (5 cm) and ×1.16 (10 cm) in January.
+  The VOF runs cannot show this (adiabatic street, no air-side convection or radiation, thermal boundary layers far thinner than the cells), and the column does not show whether a flowing layer cools as fast.
 - In January the thin layers rise at once (the street) and again from mid-afternoon, when the sun no longer covers the losses at the top (from 15:30 for 2 cm, 14:47 for 10 cm); the curves of 2 and 5 cm steepen around sunset (16:35).
 - In July the thin layers first thin out: the afternoon sun warms the surface of a 2 cm layer to 53.7 °C, so its flow-weighted viscosity falls to ×0.44 at 15:40 before it rises after sunset (19:20).
+- In the July base runs no layer doubles within 12 h, but 2 cm comes close (×1.92 at 00:40).
+  It doubles with a ground of 21 °C instead of 24 °C (at 23:20, ×2.20 at 00:40), with a street of concrete only (00:07, ×2.09) or of granite only (00:29, ×2.02), and 5 cm with a ground of 21 °C (00:29, ×2.02); a wind of 4 m/s brings 2 cm to just below ×2 (×1.998 at 00:40).
+  Whether thin layers double in July depends on the ground assumed.
 - The thicker the layer, the less of it the street and the sky reach in 12 h: the conduction length √(κ t / ρc_p) of the molasses is 6.8 cm after 12 h.
 
 ## Bottom and surface
@@ -71,7 +79,7 @@ For layers of 50 cm and more, where the two ends do not feel each other within 1
 
 | | 15 January 1919 | 15 July |
 |---|---|---|
-| Bottom, on contact with the street | 4.1 °C, ×2.15 | 26.3 °C, ×1.61 |
+| Bottom, on contact with the street | 4.1 °C, ×2.15 | 26.3 °C, ×1.62 |
 | Bottom at 00:40 | ×2.08 | ×1.58 |
 | Surface, warmest in the afternoon sun | 19.0 °C | 58.2 °C |
 | Surface viscosity doubled at | 17:17 (sunset 16:35) | 22:04 (sunset 19:20) |
@@ -85,9 +93,9 @@ The paths, flow-weighted at 00:40:
 
 | H | 15 Jan, both | surface only | ground only | 15 Jul, both | surface only | ground only |
 |---|---|---|---|---|---|---|
-| 2 cm | ×4.20 | ×9.52 | ×2.74 | ×1.92 | ×4.47 | ×1.88 |
+| 2 cm | ×4.20 | ×9.52 | ×2.74 | ×1.92 | ×4.46 | ×1.88 |
 | 5 cm | ×3.48 | ×3.96 | ×2.35 | ×1.74 | ×1.39 | ×1.71 |
-| 10 cm | ×2.54 | ×1.59 | ×1.88 | ×1.38 | ×0.75 | ×1.49 |
+| 10 cm | ×2.55 | ×1.59 | ×1.88 | ×1.38 | ×0.75 | ×1.49 |
 
 The street is the larger part from 5 cm (July) and 10 cm (January) up.
 With an insulated bottom a 2 cm layer cools further (to −9.0 °C in January), because the street, at 1 °C and with a large heat capacity, also warms the layer at night.
@@ -100,26 +108,28 @@ With an insulated bottom a 2 cm layer cools further (to −9.0 °C in January), 
 
 | Change | 15 Jan, flow-weighted 18:40 | surface 18:40 | flow-weighted 00:40 | surface 00:40 | 15 Jul, flow-weighted 18:40 | surface 18:40 | flow-weighted 00:40 | surface 00:40 |
 |---|---|---|---|---|---|---|---|---|
-| base | ×1.73 | ×2.91 | ×2.54 | ×5.90 | ×0.85 | ×0.79 | ×1.38 | ×2.89 |
+| base | ×1.72 | ×2.91 | ×2.55 | ×5.90 | ×0.85 | ×0.79 | ×1.38 | ×2.89 |
 | wind 1 m/s | ×1.70 | ×2.91 | ×2.56 | ×6.37 | ×0.81 | ×0.71 | ×1.34 | ×2.85 |
 | wind 4 m/s | ×1.77 | ×2.88 | ×2.53 | ×5.36 | ×0.91 | ×0.95 | ×1.45 | ×2.92 |
 | fetch 10 m | ×1.74 | ×2.93 | ×2.55 | ×5.90 | ×0.86 | ×0.82 | ×1.40 | ×2.92 |
 | fetch 100 m | ×1.72 | ×2.91 | ×2.55 | ×6.04 | ×0.84 | ×0.77 | ×1.37 | ×2.88 |
-| bulk convection | ×1.73 | ×2.86 | ×2.52 | ×5.51 | ×0.82 | ×0.77 | ×1.36 | ×2.85 |
+| bulk convection | ×1.73 | ×2.86 | ×2.52 | ×5.51 | ×0.82 | ×0.77 | ×1.37 | ×2.85 |
 | McAdams (upper bound) | ×1.74 | ×2.85 | ×2.52 | ×5.37 | ×0.81 | ×0.77 | ×1.36 | ×2.83 |
-| sky Idso & Jackson | ×1.71 | ×2.75 | ×2.49 | ×5.31 | ×0.84 | ×0.79 | ×1.38 | ×2.86 |
-| sky Prata | ×1.71 | ×2.77 | ×2.50 | ×5.49 | ×0.85 | ×0.80 | ×1.38 | ×2.75 |
+| sky Idso & Jackson | ×1.71 | ×2.75 | ×2.49 | ×5.31 | ×0.84 | ×0.78 | ×1.38 | ×2.86 |
+| sky Prata | ×1.71 | ×2.77 | ×2.50 | ×5.49 | ×0.85 | ×0.79 | ×1.38 | ×2.76 |
 | cloud 0.65 | ×1.66 | ×2.10 | ×2.28 | ×3.83 | ×0.90 | ×0.78 | ×1.36 | ×2.27 |
 | emissivity 0.93 | ×1.72 | ×2.87 | ×2.53 | ×5.82 | ×0.84 | ×0.78 | ×1.38 | ×2.86 |
-| emissivity 0.98 | ×1.73 | ×2.97 | ×2.56 | ×6.03 | ×0.85 | ×0.81 | ×1.40 | ×2.95 |
-| albedo 0.04 | ×1.71 | ×2.89 | ×2.54 | ×5.89 | ×0.83 | ×0.77 | ×1.37 | ×2.88 |
-| albedo 0.10 | ×1.74 | ×2.93 | ×2.56 | ×5.92 | ×0.86 | ×0.82 | ×1.40 | ×2.91 |
+| emissivity 0.98 | ×1.73 | ×2.97 | ×2.56 | ×6.03 | ×0.85 | ×0.81 | ×1.39 | ×2.95 |
+| albedo 0.04 | ×1.71 | ×2.89 | ×2.54 | ×5.89 | ×0.83 | ×0.77 | ×1.37 | ×2.87 |
+| albedo 0.10 | ×1.74 | ×2.93 | ×2.55 | ×5.92 | ×0.86 | ×0.82 | ×1.40 | ×2.91 |
 | ground cold | ×1.87 | ×2.96 | ×2.79 | ×6.06 | ×0.96 | ×0.81 | ×1.61 | ×3.01 |
 | ground warm | ×1.40 | ×2.79 | ×2.00 | ×5.51 | ×0.78 | ×0.78 | ×1.25 | ×2.82 |
-| ground all granite | ×1.74 | ×2.91 | ×2.61 | ×5.93 | ×0.85 | ×0.80 | ×1.42 | ×2.90 |
+| ground all granite | ×1.74 | ×2.91 | ×2.61 | ×5.93 | ×0.85 | ×0.79 | ×1.42 | ×2.91 |
 | ground all concrete | ×1.64 | ×2.88 | ×2.47 | ×5.82 | ×0.81 | ×0.79 | ×1.32 | ×2.85 |
 
 - The ground temperature moves the January flow-weighted value at 18:40 by +8 % and −19 %, a concrete street by −5 %; every other input by 4 % or less.
+- In July the ground moves it by +13 % and −8 %, a concrete street by −5 %, and the surface inputs more than in January: a wind of 4 m/s by +7.5 % (1 m/s: −4.3 %), a cloud cover of 0.65 by +6.7 %, McAdams by −4.5 %, the bulk form by −3.1 %.
+  At the surface the wind matters most in July (4 m/s: +19 %, 1 m/s: −10 %).
 - The convection forms hardly matter for the flow-weighted value, because it weights the bottom; for the surface at 00:40 they span ×5.37–×5.90 in January. Of the three forms McAdams gives the *least* thickening at night: its larger coefficient ties the surface more closely to the air, which is warmer than the surface under a clear sky.
 - A cloud cover of 0.65 is the largest change at the surface (×2.10 instead of ×2.91 at 18:40 in January), as clouds return long-wave radiation.
 
@@ -143,15 +153,35 @@ Fluxes out of the surface of a 10 cm layer [W/m²]; the absorbed sun is a gain:
 
 ## Numerical checks
 
-- Heat budget: in every run the change of heat content equals the heat that came in through the boundaries to 1.7·10⁻¹⁰ of the heat lost by the molasses.
-- Time step and grid: for H = 2, 10 and 50 cm on both days, a time step of 10 s instead of 30 s changes the viscosity ratios at 1, 3, 6 and 12 h by at most 0.13 % and the doubling times by 0.2 min; cells of half the size, by at most 0.02 %.
+- Heat budget: in every run, over all outputs, the change of heat content differs from the heat that came in through the faces by at most 1.0·10⁻¹⁰ of the largest change of the heat content of the molasses ([`dca35b9`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/dca35b92e78dee48b008df61580161cb56602099)).
+- Time step, cells and output interval, over the 12 base runs, the four viscosity measures and every 10-min output; the differences are relative to the finer run:
+
+| Change | Ratios, all outputs | Ratios, from 1 h on | Doubling times |
+|---|---|---|---|
+| time step 15 s instead of 30 s | 0.48 % | 0.12 % | 0.16 min |
+| time step 10 s instead of 30 s | 0.64 % | 0.16 % | 0.21 min |
+| cells of half the size (0.25 mm to 10 mm) | 0.033 % | 0.019 % | 0.06 min |
+| outputs every 30 s instead of 10 min | — | — | 0.28 min |
+
+  The largest differences of the time step are at the surface in the first 10 minutes, where the temperature changes fastest; the doubling times are interpolated between outputs, which errs more than the time step.
 - Reproducibility: the summary and the figures are byte-identical between a run with 16 jobs and one with 1 job.
+- The record at t = 0 of the column holds the boundary values at t = 0+: the contact temperature of two semi-infinite bodies on each interface and, at a face with a finite coefficient, the flux at the initial temperature ([`ccc03bc`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ccc03bcb9376b29a4da0519b576ee64dd2155ca3)).
+  Before, it gave the temperature of the two cells next to the interface (1.97 °C for 5 cm in January against 4.11 °C) and no flux; the runs replaced the contact value, so the results here did not change.
 - The runs first stopped at 20:43 on 15 January (5 cm): the surface temperature cycled between two values, because the mean of the forced convection was a quadrature of a step at the laminar-turbulent transition, and it jumped by 3 % whenever the transition crossed a node. The forced part is now in closed form, and the mean is continuous ([`4e147b6`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/4e147b6f54eac497583ac3044b409c407888afc5)).
 
 ## Limits
 
 - The molasses is at rest: no flow, no mixing, no thinning of the layer; a flowing layer would stir its cold boundaries into its body.
 - The ground and the molasses start uniform; the air follows the readings of 15 January and the normals of 15 July; the sky is clear and the wind steady in the base runs.
-- B was fitted between 0 and 10 °C. Below 0 °C (January surfaces, down to −5.1 °C in the base runs) the press release reports a steeper rise, so the January ratios there are lower bounds; the July base runs extrapolate B to 19.6–58.2 °C.
+- B fits the factor 3 between 0 and 10 °C of the press release, and every run leaves that range: the January ratios are taken to a start of 11.2 °C, above it already.
+  Below 0 °C (January surfaces, down to −5.1 °C in the base runs) the press release reports a steeper rise for the molasses it measured; if that holds for this molasses, the January ratios there are underestimated, but the column gives no bound on them.
+  The July base runs extrapolate B to 19.6–58.2 °C.
+  The summary flags each run below and above the range (`below_fit_range`, `above_fit_range`).
 - The surface is a flat liquid; a crust, frost or the foam of the flood is not modelled.
 - The tank's molasses at 5 °C above the air is an assumption (see [Cooling column inputs, Temperature of the molasses in the tank](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/wiki/Cooling-column-inputs#temperature-of-the-molasses-in-the-tank)).
+
+## Revisions
+
+- 2026-11-29, after the review of [#11](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/11): outputs of `3671e3f`, with the same viscosity ratios and doubling times as `f01febf`.
+  The first version rounded some values of `summary.json`, given to three digits, a second time; they are now rounded from the unrounded results: ×1.72 and ×2.55 for 10 cm in January (was ×1.73, ×2.54), ×1.62 for the July contact (×1.61), 43 min after sunset (42 min), ×4.46 in the table of the paths (×4.47), and in the sensitivity table, beside the base row, eight cells of July and the January albedo 0.10 at 00:40 (×2.55, was ×2.56).
+  Added: the July doubling with other grounds, the July sensitivity, the first 10 minutes, the numerical checks over all base runs, the new measure of the heat budget, the record at t = 0+ and the fit range of B.
