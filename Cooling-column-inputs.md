@@ -21,20 +21,25 @@ Each reference at the end says whether it was read in full, read in part, or onl
 
 ## Values adopted for the column
 
-Decided in #9 on 2026-11-28; where a range is given, the scenario runs vary the value over it.
+The first rows were decided in #9 on 2026-11-28; the rows marked "run condition" were set for the runs afterwards, within those decisions.
+Where a range is given, the sensitivity runs vary the value over it, one input at a time.
 
 | Input | Adopted | Basis |
 |---|---|---|
 | Molasses at the start, 15 January | 11.2 °C, fixed | The rule of the summer day, air at 12:40 + 5 °C: the air is 6.2 °C, interpolated between the Globe readings at noon (43 °F) and 3 p.m. (44 °F) |
 | Molasses at the start, 15 July | 31.4 °C | Air at 12:40 LST from the hourly normals (26.4 °C) + 5 °C |
-| Convection | Sartori's flat-plate forms with L the length of the spill in the wind direction, and the bulk transfer form; McAdams only as an upper bound, never together with a radiation term | [Why convection coefficients differ](Why-convection-coefficients-differ) |
-| Long-wave radiation from the sky | Swinbank or Idso & Jackson; Prata with the monthly mean relative humidity of 70 % as a check | The first two need no humidity, which is not known for the day |
-| Emissivity of the molasses | 0.93–0.98 | Water: 0.985 at nadir, lower at grazing angles |
-| Solar albedo of the molasses | 0.04–0.10 | Fresnel reflectance of 80 % sucrose solution: 0.039 at normal incidence, 0.115 for the sun of 12:40 on 15 January |
-| Ground | Granite blocks over concrete; uniform at 1 °C at the start, varied from −0.5 to 5 °C | Paving of Commercial Street in 1918; soil at 5 cm at Kingston, RI |
+| Convection | Flat-plate forms with the length of the spill along the wind; McAdams only as an upper bound, never together with a second radiation term | [Why convection coefficients differ](Why-convection-coefficients-differ) |
+| Long-wave radiation from the sky | Swinbank; Idso & Jackson, and Prata with the humidity of the day (70 % in January, dew point 61.4 °F in July), as checks | The first two need no humidity, which is not known for 15 January 1919 |
+| Emissivity of the molasses | 0.95, varied from 0.93 to 0.98 | Water: 0.985 at nadir, lower at grazing angles |
+| Solar albedo of the molasses | 0.07, varied from 0.04 to 0.10 | Fresnel reflectance of 80 % sucrose solution: 0.039 at normal incidence, 0.115 for the sun of 12:40 on 15 January |
+| Ground | Granite blocks over concrete; uniform at the start: 1 °C in January, varied from −0.5 to 5 °C, and 24 °C in July, varied from 21 to 26 °C | Paving of Commercial Street in 1918; soil at 5 cm at Kingston, RI, in mid-January and mid-July |
+| Convection form (run condition) | Clear et al. (2001) for a smooth surface over a fetch of 30 m, varied from 10 to 100 m; the bulk form (C_H = 2·10⁻³) as an alternative; McAdams as the upper bound | [Why convection coefficients differ](Why-convection-coefficients-differ#what-the-column-takes-from-this) |
+| Wind (run condition) | 2 m/s at about 3 m above the street, varied from 1 to 4 m/s, both days | The January 1919 mean and the July normal both give about 1.8 m/s at 3 m on the town wind profile |
+| Clouds (run condition) | Clear sky; 0.65 (the mean cloudiness of January 1919) as the alternative, both days, for the sky radiation and the sun | No observation of the day was found |
+| Layers of the ground (run condition) | 0.15 m of granite over concrete, to 2 m below the surface, insulated there; all granite and all concrete as alternatives | The depth of the blocks is not known; heat reaches about 0.26 m into granite in 12 h |
+| Air over the hours (run condition) | 15 January: the Globe readings, linear between them and held at 31 °F after midnight; 15 July: the hourly normals, linear | |
 
 - The VOF runs of Steps 4 and 5 started the molasses at 10 °C; the column does not use that value.
-- Not decided yet: the depth of the granite blocks and of the concrete base, the cloud correction of the sky radiation, the wind speed, and the air temperature over the hours after the collapse.
 
 ## Time of the collapse
 
@@ -190,7 +195,7 @@ Clear-sky emissivity ε_clr, with L↓ = ε_clr σ T⁴ (screen-level air temper
 | Swinbank (1963) | L_clr = 5.31·10⁻¹³ T⁶ | 31.3 |
 | Idso & Jackson (1969) | ε_clr = 1 − 0.261 exp(−0.00077 (T − 273.16)²) | 31.0 |
 | Brutsaert (1975) | ε_clr = 1.723 (e/T)^1/7 | 27.2 |
-| Prata (1996) | ε_clr = 1 − (1 + w) exp(−(1.2 + 3w)^1/2), w = 4650 e/T | 22.9 |
+| Prata (1996) | ε_clr = 1 − (1 + w) exp(−(1.2 + 3w)^1/2), w = 465 e/T (see below) | 22.9 |
 
 Cloud corrections with the cloud fraction c (Flerchinger et al. 2009, Table 2):
 
@@ -200,6 +205,8 @@ Cloud corrections with the cloud fraction c (Flerchinger et al. 2009, Table 2):
 | Unsworth & Monteith (1975) | ε = (1 − 0.84 c) ε_clr + 0.84 c |
 | Crawford & Duchon (1999) | ε = (1 − s) + s ε_clr, with s from measured solar radiation |
 
+- Flerchinger et al. print w = 4650 e/T with e in kPa and w in cm (Table 1, notes a and c); that coefficient gives w in mm.
+  With 4650, air at 280 K and e = 0.69 kPa give an emissivity of 0.97, against 0.73–0.75 from Swinbank and Idso & Jackson; with 465 (w in cm) Prata gives 0.75 (computed here). Prata's paper itself was not read.
 - Only Swinbank and Idso & Jackson need no humidity; for January 1919 only the monthly mean relative humidity (70 %) is known.
 - Flerchinger et al. found that the Brutsaert algorithm underpredicted the clear-sky radiation at nearly all sites.
 - Crawford & Duchon need measured solar radiation, which does not exist for 1919.
@@ -257,15 +264,15 @@ The units of USGS Table 13 are 10⁻³ cm²/s and 10⁻³ cal cm⁻² °C⁻¹ s
 ### Initial temperature
 
 No soil or pavement temperature measured in Boston in 1919 was found.
-For a range, daily mean soil temperatures of the U.S. Climate Reference Network at Kingston, Rhode Island (two grass sites, RI Kingston 1 NW and 1 W, about 105 km south-southwest of Boston), 10–20 January of 2011–2026, computed here from the daily01 files:
+For a range, daily mean soil temperatures of the U.S. Climate Reference Network at Kingston, Rhode Island (two grass sites, RI Kingston 1 NW and 1 W, about 105 km south-southwest of Boston), 10–20 January and 10–20 July of 2011–2026, computed here from the daily01 files:
 
-| Depth | Median [°C] | 5–95 % [°C] |
-|---|---|---|
-| Air (daily average) | 0.2 | −8.2 to 8.6 |
-| 5 cm | 0.8 | −0.4 to 5.1 |
-| 10 cm | 1.0 | −0.3 to 5.0 |
-| 20 cm | 1.5 | 0.1 to 5.0 |
-| 100 cm | 4.2 | 2.5 to 6.3 |
+| Depth | January, median [°C] | January, 5–95 % [°C] | July, median [°C] | July, 5–95 % [°C] |
+|---|---|---|---|---|
+| Air (daily average) | 0.2 | −8.2 to 8.7 | 22.7 | 18.6 to 26.2 |
+| 5 cm | 0.8 | −0.4 to 5.1 | 23.8 | 21.1 to 26.3 |
+| 10 cm | 1.0 | −0.3 to 5.0 | 23.5 | 21.2 to 25.7 |
+| 20 cm | 1.5 | 0.1 to 5.0 | 23.0 | 20.7 to 25.1 |
+| 100 cm | 4.2 | 2.5 to 6.3 | 19.7 | 18.0 to 21.1 |
 
 - The 5 cm temperature was below 0 °C on 26 % of these days.
 - These are grass sites, often under snow, in today's climate; a cleared city street of 1919 with stone paving over a concrete base is a different surface.
