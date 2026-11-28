@@ -1,6 +1,6 @@
 This page collects the inputs of the 1D cooling column of [#9](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/9) and where each one comes from: the time and the weather of the flood, the summer comparison day, the terms of the surface energy balance, the surface of the molasses, and the ground.
 Why the column exists is recorded in [[ADR-0001|ADR-0001-Cooling-check-with-a-1D-column]].
-This page records the survey; which values and ranges the column uses is decided in #9 and will be added here.
+This page records the survey; the values the column uses, decided in #9, are listed under [Values adopted for the column](#values-adopted-for-the-column).
 
 The survey was done on 2026-11-28 with AI assistance.
 Every number on this page was compared again with its source (scan, PDF text or data file) before it was written here; numbers computed here are marked as such.
@@ -18,6 +18,23 @@ Each reference at the end says whether it was read in full, read in part, or onl
 - **Commercial Street was paved with granite blocks on a concrete base**, relaid with grout joints between September 1918 and 2 January 1919, when the work stopped for the winter.
 - **Granite conducts heat well**: its effusivity, about 2,200 J m⁻² K⁻¹ s⁻¹ᐟ², is more than twice that of the molasses (953).
 - **The ground was probably near 0 °C at the surface.** At a modern site 105 km from Boston the daily soil temperature at 5 cm in mid-January has a median of 0.8 °C (5–95 %: −0.4 to 5.1 °C).
+
+## Values adopted for the column
+
+Decided in #9 on 2026-11-28; where a range is given, the scenario runs vary the value over it.
+
+| Input | Adopted | Basis |
+|---|---|---|
+| Molasses at the start, 15 January | 11.2 °C, fixed | The rule of the summer day, air at 12:40 + 5 °C: the air is 6.2 °C, interpolated between the Globe readings at noon (43 °F) and 3 p.m. (44 °F) |
+| Molasses at the start, 15 July | 31.4 °C | Air at 12:40 LST from the hourly normals (26.4 °C) + 5 °C |
+| Convection | Sartori's flat-plate forms with L the length of the spill in the wind direction, and the bulk transfer form; McAdams only as an upper bound, never together with a radiation term | [Why convection coefficients differ](Why-convection-coefficients-differ) |
+| Long-wave radiation from the sky | Swinbank or Idso & Jackson; Prata with the monthly mean relative humidity of 70 % as a check | The first two need no humidity, which is not known for the day |
+| Emissivity of the molasses | 0.93–0.98 | Water: 0.985 at nadir, lower at grazing angles |
+| Solar albedo of the molasses | 0.04–0.10 | Fresnel reflectance of 80 % sucrose solution: 0.039 at normal incidence, 0.115 for the sun of 12:40 on 15 January |
+| Ground | Granite blocks over concrete; uniform at 1 °C at the start, varied from −0.5 to 5 °C | Paving of Commercial Street in 1918; soil at 5 cm at Kingston, RI |
+
+- The VOF runs of Steps 4 and 5 started the molasses at 10 °C; the column does not use that value.
+- Not decided yet: the depth of the granite blocks and of the concrete base, the cloud correction of the sky radiation, the wind speed, and the air temperature over the hours after the collapse.
 
 ## Time of the collapse
 
