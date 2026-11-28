@@ -1,33 +1,33 @@
 This page records the evaluation of Step 5, the spreading of the molasses after the dam-break wave.
-Step 4 stops at 20 s because the layer is then only one or two cells thick on its 0.5 m mesh (README, [Known limitations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/09a244df8266d2ed2f375fbd9afbd2c6faeaf003/README.md#known-limitations)); Step 5 continues on a longer domain with cells that are ten times thinner near the bottom.
+Step 4 stops at 20 s because the layer is then only one or two cells thick on its 0.5 m mesh (README, [Known limitations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/README.md#known-limitations)); Step 5 continues on a longer domain with cells that are ten times thinner near the bottom.
 
-**Status (2026-11-27): interim.**
-Only the mesh check on a coarse mesh (`MESH_REFINE=0.5`, central viscosity) has finished.
-The three runs on the Step 5 mesh (low, central, high) are still running, and this page will be updated with them.
-Whether Step 5 should run longer than 120 s, for example 600 s, will be decided after those runs.
+**Status (2026-11-28).**
+The three viscosity variants ran to 600 s on the Step 5 mesh, and the central variant ran to 120 s on a coarser mesh as a mesh check.
+The runs are those of `make run-step5` at [commit ac3e70a](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82) on branch `feature/step5-spreading`.
+Numbers and figures come from `post/metrics.py` at the same commit, unless a section says otherwise.
 
-The runs use the inputs of [commit 7fa8048](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/7fa80480e92b645449df701c7fea7a8415c8c53f) on branch `feature/step5-spreading`.
-Numbers and figures come from `post/metrics.py` at [commit 8e4e671](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/8e4e6713f0ca8e7d267d3c0a95ec42bc2273ad40), unless a section says otherwise.
+The first version of this page (coarse mesh only) compared the simulated front with Huppert's nose x_N and read the film check without the air under the current; both are corrected below.
 
 ## In short
 
-- On the coarse check mesh, the front of the central molasses (55 Pa s) passes 100 m at 7 s and 200 m at 24 s.
-- By about 30 s the liquid has become a nearly flat layer about 0.7 m deep and 210 m long, which then creeps: the front is at 224 m at 60 s and at 235 m at 120 s.
-- Huppert's (1982) similarity solution for a viscous current of the same area puts the front at 154 m at 60 s and at 176 m at 120 s.
-  The simulated front is ahead by about a third, and it grows like t^0.07 instead of t^0.2 between 60 and 120 s.
-- This is not a contradiction.
-  From about 60 s on, the body of the layer is a viscous film: Re ≈ 0.4–0.8, and the flux is within 15–20 % of lubrication theory.
-  The inertial stage has left the current much longer than the similarity solution, and the current approaches that solution only slowly.
-- A shifted time origin fitted at 60 s gives an estimate: the simulated front would still be about 9 % ahead of the similarity front at 600 s and about 5 % ahead at 1200 s.
-- From about 57 s on, traces of liquid (α < 10⁻³) reach the outlet 400 m away, and 0.028 m² (0.02 %) leaves by 70 s, while the front is at about 220 m.
-  This is the numerical film dragged ahead by the air that Step 4 already showed.
+- The wave stage on the Step 5 mesh agrees with Step 4: the fronts run at 15.0, 12.3 and 9.1 m/s over 3–8 s (low, central, high), against 15.4, 12.9 and 8.7 m/s in Step 4.
+- By 30 s the liquid is a nearly flat layer, 1.4–1.6 times longer than Huppert's (1982) viscous current of the same area.
+  From about 60 s on, the body of the layer flows at Re < 2, and the current creeps.
+- By 600 s the fronts are 8–15 % ahead of Huppert's front taken at the same depth (0.25 m), against 21–42 % at 120 s, and the depths at the wall are 6–15 % below his.
+  The currents approach the similarity solution but have not reached it.
+- Huppert's front with a shifted time origin, fitted at 120 s, predicts the fronts at 600 s within 2.5 %.
+- During the wave stage the liquid traps air at the bottom: under the body of the current, the first cell holds 35–65 % air for the first minutes.
+  Through the α-weighted viscosity this layer lets the current slip at the bottom, and it explains the high wall shear in the viscous-film check.
+  It is most likely numerical; its effect on the front is estimated at 2–5 %.
+- On a mesh with every cell twice as large, the central front moves by 3–4 % at 30–120 s, and the depth at the wall does not change.
+- A 600 s run takes 1.6–2.0 h of CPU time and writes 2.9 GB; after 300 s the time step stays at `maxDeltaT`.
 
 ## Setup
 
-`scripts/set_step.sh 5` switches the domain, the mesh and the run length ([`scripts/set_step.sh` L177–L187](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7fa80480e92b645449df701c7fea7a8415c8c53f/scripts/set_step.sh#L177-L187), [`case/system/blockMeshDict` L18–L35](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7fa80480e92b645449df701c7fea7a8415c8c53f/case/system/blockMeshDict#L18-L35)).
+`scripts/set_step.sh 5` switches the domain, the mesh and the run length ([`scripts/set_step.sh` L170–L190](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/scripts/set_step.sh#L170-L190), [`case/system/blockMeshDict` L18–L35](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/case/system/blockMeshDict#L18-L35)).
 The liquid properties are those of Step 4, with the same three viscosity variants.
 
-| | Steps 1–4 | Step 5 | Step 5 coarse check (`MESH_REFINE=0.5`) |
+| | Steps 1–4 | Step 5 | Step 5 mesh check (`MESH_REFINE=0.5`) |
 |---|---|---|---|
 | Domain x [m] | 0–180 | 0–400 | 0–400 |
 | Δx [m] | 0.5 | 0.5 | 1 |
@@ -35,20 +35,24 @@ The liquid properties are those of Step 4, with the same three viscosity variant
 | Δy [m], 2.5 m < y < 12 m | 0.5 | 0.052 → 0.49, +4.9 % per cell (48 cells) | 0.10 → 0.98, +10 % per cell (24 cells) |
 | Δy [m], y > 12 m | 0.5 | 0.5 (16 cells) | 1 (8 cells) |
 | Cells | 360 × 40 = 14,400 | 800 × 114 = 91,200 | 400 × 57 = 22,800 |
-| endTime, writeInterval [s] | 20, 0.5 | 120, 1 | 120, 1 |
+| endTime, writeInterval [s] | 20, 0.5 | 600, 1 | 120, 1 |
 
 The top of the liquid column (12 m) lies on a cell face, so the initial liquid area is exactly 144 m² on both Step 5 meshes.
-`MESH_REFINE` multiplies the cell numbers and keeps the shape of the grading, so the coarse check has every cell twice as wide and twice as tall.
+`MESH_REFINE` multiplies the cell numbers and keeps the shape of the grading, so the mesh check has every cell twice as wide and twice as tall.
 
 ```bash
+make run-step5 CASE_DIR=case-step5-low     MOLASSES_MU=low
 make run-step5 CASE_DIR=case-step5-central MOLASSES_MU=central
-make run-step5 CASE_DIR=case-step5-central-coarse MOLASSES_MU=central MESH_REFINE=0.5
-make metrics METRICS_DIRS=case-step5-central-coarse METRICS_ARGS="--arrival 100 200 300 \
-    --front-at 30 60 120 --huppert --plot coarse-fronts.svg \
-    --profiles coarse-profiles.svg --profile-times 10 30 60 120"
+make run-step5 CASE_DIR=case-step5-high    MOLASSES_MU=high
+make run-step5 CASE_DIR=case-step5-central-coarse MOLASSES_MU=central MESH_REFINE=0.5 END_TIME=120
+make readme-step5     # fronts and depth profiles at 30, 120, 300 and 600 s
+make metrics METRICS_DIRS="case-step5-low case-step5-central case-step5-high" \
+    METRICS_ARGS="--arrival 100 200 300 --front-at 5 10 30 60 120 300 600 --huppert"
+make metrics METRICS_DIRS="case-step5-central case-step5-central-coarse" \
+    METRICS_ARGS="--front-at 30 60 120 --huppert --profiles mesh-check-profiles.svg --profile-times 10 30 120"
 ```
 
-The front is defined as in Step 4: the last column whose liquid depth h = Σ α Δy is at least 0.25 m ([`post/metrics.py` L39](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8e4e6713f0ca8e7d267d3c0a95ec42bc2273ad40/post/metrics.py#L39)).
+The front is defined as in Step 4: the last column whose liquid depth h = Σ α Δy is at least 0.25 m ([`post/metrics.py` L40](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/post/metrics.py#L40)).
 On the graded meshes, Δy is the height of each cell.
 
 ## Reference: Huppert's viscous current
@@ -62,12 +66,12 @@ A thin current of a viscous liquid on a horizontal no-slip bottom, under a fluid
 
 with no flux at the wall x = 0.
 Huppert (1982) gives its similarity solution for a fixed area A per unit width.
-With ξ = x / (g A³ t / 3ν)^{1/5}, integrating once with the no-flux condition gives φ²φ' = −ξ/5, so
+With L(t) = (g A³ t / 3ν)^{1/5} and ξ = x / L, integrating once with the no-flux condition gives φ²φ' = −ξ/5, so
 
 ```math
-x_N(t) = \eta_N \left(\frac{g A^3 t}{3\nu}\right)^{1/5},
+x_N(t) = \eta_N\,L(t),
 \qquad
-h(x,t) = \left(\frac{3\nu A^2}{g\,t}\right)^{1/5}\left(\frac{3}{10}\right)^{1/3}\left(\eta_N^2-\xi^2\right)^{1/3}
+h(x,t) = \frac{A}{L(t)}\left(\frac{3}{10}\right)^{1/3}\left(\eta_N^2-\xi^2\right)^{1/3}
 ```
 
 The area condition fixes the constant:
@@ -80,8 +84,8 @@ I = \int_0^1 (1-s^2)^{1/3}\,\mathrm{d}s = \frac{\sqrt{\pi}\,\Gamma(4/3)}{2\,\Gam
 ```
 
 The paper itself was not read for this page.
-The solution above was derived here, and [`post/analytic.py` L74–L128](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8e4e6713f0ca8e7d267d3c0a95ec42bc2273ad40/post/analytic.py#L74-L128) implements it.
-As a check, the implemented profile integrates to 144.000 m² for A = 144 m² at 30, 60 and 120 s.
+The solution above was derived here, and [`post/analytic.py` L74–L141](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/post/analytic.py#L74-L141) implements it.
+As a check, the implemented profile integrates to 144.00 m² for A = 144 m² at 30, 120 and 600 s.
 
 The solution assumes:
 
@@ -90,107 +94,197 @@ The solution assumes:
 - a constant viscosity and a constant area A.
 
 It forgets the initial shape of the current, so it describes a dam break only once the current is much longer than the initial column.
-For the central molasses (ν = 0.0385 m²/s) and A = 144 m², x_N = 134, 154 and 176 m at 30, 60 and 120 s, and the depth at the wall at 120 s is 0.97 m.
 
-## Coarse mesh check (central viscosity)
-
-| | Step 5 central, coarse check |
-|---|---|
-| Time steps, CPU time (wall time) | 5,043, 281 s (412 s) |
-| α bounds (log) | [−4.2·10⁻⁶, 1 + 1.2·10⁻⁵] |
-| T bounds (log) [K] | [277.15, 283.15] |
-| Front speed 3–8 s [m/s] | 12.6 (Step 4 central: 12.9 on 0.5 m, 12.1 on 0.25 m) |
-| Front at x = 100 / 200 / 300 m [s] | 7 / 24 / – |
-| Front at t = 30 / 60 / 120 s [m] | 210.5 / 223.5 / 234.5 |
-| Huppert x_N at the same times [m] | 133.6 / 153.5 / 176.3 |
-| Growth exponent d ln x / d ln t, 60–120 s ([L154](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8e4e6713f0ca8e7d267d3c0a95ec42bc2273ad40/post/metrics.py#L154)) | 0.067 (Huppert: 0.2) |
-| Depth at the wall at 120 s [m] | 0.73 (Huppert: 0.97) |
-| Liquid area at 0 / 120 s [m²] | 144.000 / 143.972 |
-| Max cooling of liquid cells (α > 0.99) [K] | 8.8·10⁻³ (μ +0.09 %) |
-| Max first-cell wall shear [Pa] | 4.5·10³ |
-
-![Front position against time for the central molasses on the coarse Step 5 mesh: behind Ritter's front from the start, past 200 m at 24 s, then creeping to 235 m at 120 s, well ahead of Huppert's viscous front](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/step5/coarse-fronts.svg)
-
-*Front position of `case-step5-central-coarse` against Ritter's frictionless front and Huppert's viscous front (dotted, from 5 s).*
-
-![Depth profiles at 10, 30, 60 and 120 s: a nearly flat layer about 0.7 m deep from 30 s on, longer and flatter than Huppert's profile](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/step5/coarse-profiles.svg)
-
-*Depth profiles h(x) of `case-step5-central-coarse` against Huppert's profile of the same area (dotted).
-The ripples in the middle of the layer at 120 s are about four cells long (4 m) and up to 5 cm high.*
-
-**The wave stage agrees with Step 4.**
-The front speed over 3–8 s (12.6 m/s) lies between those of Step 4 central on its 0.5 m and 0.25 m meshes (12.9 and 12.1 m/s).
-The front reaches 100 m at 7 s, against 6.5 and 7.0 s in Step 4.
-
-**After the wave stage the layer is flat and creeps.**
-By about 30 s the liquid covers 210 m at a nearly uniform 0.7 m.
-The surface slope over the body of the layer is then 0.6·10⁻³, rising to 1.3·10⁻³ at 120 s, so the driving pressure gradient is small, and the front moves only 24 m in the next 90 s.
-The depth at the wall falls from 0.76 m at 30 s to 0.73 m at 120 s.
-
-**Huppert's solution is not reached by 120 s.**
-The current is ahead of x_N by 57 % at 30 s and by 33 % at 120 s, and its profile is flatter than the similarity profile.
-The low growth exponent (0.067) belongs to this approach, not to a different flow regime: the next section shows that the layer is already a viscous film.
-
-**Liquid traces leave through the outlet.**
-The liquid area stays within 0.002 m² of 144 m² until 50 s and falls by 0.028 m² between 50 and 70 s.
-Liquid reaches the outlet column at about 57 s, but no written time step shows more than α = 5.7·10⁻⁴ there.
-That is below the outflow threshold of `post/metrics.py` (α > 10⁻³), so its table counts the loss as a deviation before outflow.
-The front is at about 220 m then: the traces belong to the numerical film that the air drags ahead of the front (README, [Reference runs](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/09a244df8266d2ed2f375fbd9afbd2c6faeaf003/README.md#reference-runs)).
-
-## Is the layer a viscous film?
-
-A lubrication flow has a half-parabolic velocity profile, so its depth h and mean velocity ū fix the wall shear τ = 3μū/h and the surface velocity 3ū/2.
-The check below compares the simulated columns with this profile.
-It uses the columns with h ≥ 0.25 m that are at least 20 m from the wall and from the front, and reports medians over them.
-The last row compares the simulated flux q = Σ α u Δy with the lubrication flux g h³ |∂h/∂x| / 3ν, with the slope fitted over ±10 m.
-
-These numbers come from a session script that is not in the repository (`check_step5.py`, kept with the session notes); `post/metrics.py` does not print them.
-
-| t [s] | 10 | 30 | 60 | 120 |
-|---|---|---|---|---|
-| Median depth h [m] | 1.14 | 0.70 | 0.68 | 0.65 |
-| Cells over the depth | 12 | 7.5 | 7 | 7 |
-| Re = ū h / ν | 166 | 7.3 | 0.39 | 0.81 |
-| First-cell shear μ u₁ / (Δy₁/2) against 3μū/h | 1.31 | 1.02 | 1.20 | 1.19 |
-| Surface velocity against 3ū/2 | 0.91 | 0.94 | 0.91 | 0.91 |
-| Flux q against lubrication flux | 13.2 | 12.9 | 1.15 | 1.16 |
-
-At 10 and 30 s the flow is still decelerating from the wave stage: it carries about 13 times the flux that its slope could drive viscously.
-From 60 s on, the flux, the wall shear and the surface velocity are within about 20 % of a viscous film, with only seven cells over the depth.
-The Step 5 mesh has thirteen cells of 0.05 m over a depth of 0.65 m.
-
-## What this suggests for the run length
-
-If the current follows the similarity solution with a shifted time origin t₀,
+**Comparing fronts at the same depth.**
+x_N is where Huppert's profile has zero depth, while the simulated front is taken where the depth falls below h₀ = 0.25 m.
+Huppert's profile is h₀ deep up to
 
 ```math
-x_f(t) \approx \eta_N \left(\frac{g A^3 (t + t_0)}{3\nu}\right)^{1/5},
-\qquad
-\frac{x_f}{x_N} = \left(\frac{t + t_0}{t}\right)^{1/5},
-\qquad
-\frac{\mathrm{d}\ln x_f}{\mathrm{d}\ln t} = \frac{1}{5}\,\frac{t}{t+t_0}
+x_{h_0}(t) = L(t)\,\sqrt{\eta_N^2-\left(\frac{h_0\,L(t)}{A\,(3/10)^{1/3}}\right)^{3}}
 ```
 
-the front at 60 s (223.5 m) gives t₀ ≈ 330 s.
-This predicts 230 m at 120 s, against 234.5 m simulated.
+which lies behind x_N, and more so as the current thins: at 600 s by 4.2, 2.3 and 1.0 % for the low, central and high viscosity.
+All comparisons on this page use x_{0.25}, called Huppert's front below.
 
-| t [s] | 120 | 600 | 1200 |
+| t [s] | 30 | 120 | 300 | 600 |
+|---|---|---|---|---|
+| Low (ν = 0.0140 m²/s): x_N / x_{0.25} [m] | 163.6 / 162.5 | 215.9 / 212.5 | 259.3 / 252.2 | 297.9 / 285.3 |
+| Central (ν = 0.0385 m²/s): x_N / x_{0.25} [m] | 133.6 / 133.1 | 176.3 / 174.8 | 211.8 / 208.7 | 243.3 / 237.8 |
+| High (ν = 0.140 m²/s): x_N / x_{0.25} [m] | 103.2 / 103.1 | 136.2 / 135.7 | 163.6 / 162.5 | 187.9 / 186.0 |
+
+## Runs on the Step 5 mesh
+
+| | Low (20 Pa s) | Central (55 Pa s) | High (200 Pa s) |
 |---|---|---|---|
-| x_f / x_N | 1.30 | 1.09 | 1.05 |
-| x_f [m] | 230 | 266 | 293 |
-| Local growth exponent | 0.05 | 0.13 | 0.16 |
+| Time steps, CPU time (wall time) | 25,113, 7,158 s (7,399 s) | 21,772, 6,336 s (6,582 s) | 20,345, 5,845 s (6,075 s) |
+| α bounds (log) | [−6.1·10⁻⁶, 1 + 8.4·10⁻⁵] | [−4.4·10⁻⁶, 1 + 6.4·10⁻⁵] | [−4.0·10⁻⁶, 1 + 1.7·10⁻⁴] |
+| Front speed 3–8 s [m/s] (Step 4, 0.5 m mesh) | 15.0 (15.4) | 12.3 (12.9) | 9.1 (8.7) |
+| Front at x = 100 / 200 / 300 m [s] | 6 / 16 / 105 | 7 / 28 / – | 9 / 587 / – |
+| Front at t = 30 / 120 / 300 / 600 s [m] | 266.2 / 301.8 / 314.8 / 328.8 | 202.2 / 228.2 / 246.8 / 265.8 | 144.2 / 164.8 / 182.2 / 200.8 |
+| Front / Huppert's front at the same times | 1.64 / 1.42 / 1.25 / 1.15 | 1.52 / 1.31 / 1.18 / 1.12 | 1.40 / 1.21 / 1.12 / 1.08 |
+| Growth exponent d ln x / d ln t, 300–600 s; Huppert's front ([L239](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/post/metrics.py#L239)) | 0.063; 0.178 | 0.107; 0.188 | 0.138; 0.195 |
+| Depth at the wall at 600 s; Huppert [m] | 0.49; 0.57 | 0.64; 0.70 | 0.86; 0.91 |
+| Largest deviation of the liquid area [m²] | 0.038 | 0.016 | 0.010 |
+| Max cooling of liquid cells (α > 0.99) [K] | 0.015 (μ +0.15 %) | 0.013 (μ +0.14 %) | 0.015 (μ +0.16 %) |
+| Max first-cell wall shear [Pa] | 2.8·10³ | 4.5·10³ | 8.8·10³ |
 
-This is an estimate for the coarse mesh and the central viscosity only, and it assumes the similarity shape, which the profiles at 120 s do not have yet.
-It suggests that a 600 s run would show the front approaching Huppert's solution, but not reaching it.
-It would stay within the 400 m domain for the central viscosity.
-The coarse check took 281 s of CPU time for 120 s; the cost on the Step 5 mesh will be added with those runs.
+The first 120 s of these runs are identical to those of separate 120 s runs with the same inputs: α, U, T and p_rgh at 30 and 120 s agree byte for byte.
+
+![Front position against time over 600 s for the low, central and high molasses: after the wave stage the fronts creep, ahead of Huppert's viscous fronts at the same depth and approaching them](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/step5/fronts-600s.svg)
+
+*Front position of the Step 5 runs against Ritter's frictionless front and Huppert's viscous front at a depth of 0.25 m (dotted, from 5 s).
+The figure is `docs/media/fronts-step5.svg` of commit ac3e70a.*
+
+![Depth profiles at 30, 120, 300 and 600 s: nearly flat layers at first; by 600 s the central and high profiles are close to Huppert's, the low one is still flatter and longer](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/step5/profiles-600s.svg)
+
+*Depth profiles h(x) of the Step 5 runs against Huppert's profiles of the same area (dotted).
+The figure is `docs/media/profiles-step5.svg` of commit ac3e70a.*
+
+**The wave stage agrees with Step 4.**
+The front speeds over 3–8 s lie within 0.6 m/s of those of Step 4 on its 0.5 m mesh, and the central one (12.3 m/s) lies between those of Step 4 central on its 0.5 m and 0.25 m meshes (12.9 and 12.1 m/s).
+
+**After the wave stage the layer is flat and creeps.**
+By 30 s the liquid covers 144–266 m at a nearly uniform depth of 0.55 (low), 0.75 (central) and 1.0–1.1 m (high).
+Its surface slope is then small (0.6·10⁻³ at 30 s for the central molasses, measured on the coarse mesh in the first version of this page), and between 30 and 600 s the fronts move only 63, 64 and 57 m.
+
+**The currents approach Huppert's solution.**
+The front leads Huppert's front by 40–64 % at 30 s, by 21–42 % at 120 s and by 8–15 % at 600 s, and the profiles round off towards the similarity profile.
+Between 300 and 600 s the fronts still grow more slowly than Huppert's front (exponents 0.06–0.14 against 0.18–0.20) while the lead from the wave stage decays.
+The high and central profiles are close to Huppert's at 600 s; the low current, with the largest lead, is still flatter and longer, with its depth at the wall 15 % below his.
+
+**A shifted time origin.**
+If the current follows the similarity solution with a shifted time origin t₀, its front is x_{0.25}(t + t₀).
+Fitting t₀ to the front at 120 s and predicting the later fronts:
+
+| | Low | Central | High |
+|---|---|---|---|
+| t₀ fitted at 120 s [s] | 715 | 361 | 202 |
+| Predicted front at 300 / 600 s [m] | 311.6 / 324.7 | 242.1 / 259.3 | 179.7 / 196.7 |
+| Simulated front at 300 / 600 s [m] | 314.8 / 328.8 | 246.8 / 265.8 | 182.2 / 200.8 |
+
+The prediction falls short by 1.2–2.4 % at 600 s, so the currents approach the similarity solution slightly faster than a pure shift of time.
+The same fit predicts fronts of about 343, 283 and 219 m at 1200 s, inside the 400 m domain.
+These numbers are a session calculation with `post.analytic.huppert_front` (not in the repository).
+
+**Not explained yet.**
+The front of the high-viscosity run retreats by 2.5 m around 19 s and steps forward by 2 m within one second at 53 s; behind it the depth profile has a stepped tail (about 180–220 m at 600 s).
+The bodies of all three runs carry ripples of a few centimetres.
+Neither has been investigated.
+
+## Air under the current
+
+During the wave stage the liquid overruns air at the bottom.
+Under the body of the current (columns at least 0.25 m deep and at least 20 m from the wall and from the front), the first cell, 0.05 m tall, then holds 35–65 % air:
+
+| t [s] | 5 | 10 | 30 | 60 | 120 | 300 | 600 |
+|---|---|---|---|---|---|---|---|
+| Low: first-cell α; air below the surface [cm] | 0.65; 1.8 | 0.67; 1.8 | 0.62; 2.0 | 0.62; 2.1 | 0.74; 1.6 | 0.95; 1.6 | 0.96; 1.5 |
+| Central | 0.52; 2.5 | 0.53; 2.5 | 0.52; 2.5 | 0.53; 2.4 | 0.56; 2.3 | 0.84; 2.2 | 0.89; 1.9 |
+| High | 0.34; 3.4 | 0.35; 3.4 | 0.38; 3.2 | 0.40; 3.2 | 0.44; 3.2 | 0.52; 3.0 | 0.63; 2.9 |
+
+Medians over the body columns, from the `bed at` rows of `post/metrics.py` ([`FilmCheck` L73–L108](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/post/metrics.py#L73-L108)).
+"Air below the surface" is Σ (1 − α) Δy over the cells below the top liquid cell (α ≥ 0.5), so it counts air anywhere inside the current.
+
+**It acts as a slip layer.**
+The viscosity of a cell is α-weighted, μ = α μ_liquid + (1 − α) μ_air ([`updateViscosity.H` L36](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/solver/interThermalFoam/updateViscosity.H#L36)), so a first cell with α ≈ 0.5 has about half the viscosity of the liquid above it.
+In the central run at 120 s and x ≈ 100 m, the first cell has α = 0.60 and moves 1.9 times faster than the half-parabola of the same depth and mean velocity; the next two cells move 1.4 and 1.2 times faster, and the liquid above follows the half-parabola within about 10 % (session script, not in the repository).
+A layer of thickness Δy₁ with viscosity α μ is equivalent to a slip length b ≈ Δy₁ (1/α − 1): 1.8, 3.9 and 6.3 cm at 120 s.
+A film with slip length b carries 1 + 3b/h times the flux of a no-slip film, here 1.11, 1.17 and 1.20; the film check below measures 0.99, 1.25 and 1.25.
+If the extra flux acted like a viscosity lower by that factor, Huppert's front (∝ ν^{−1/5}) would move 2–5 % further.
+This is an estimate, not a measurement.
+
+**Later the air rises into the layer.**
+At x ≈ 100 m in the low and central runs, the air sits in the first cell at 120 s, its centroid 2.5 cm above the bottom.
+At 300 and 600 s it is spread over the depth as α ≈ 0.93–0.99, its centroid 0.24–0.29 m above the bottom (session script, not in the repository).
+The bottom is then wetted again in the low and central runs (first-cell α 0.96 and 0.89 at 600 s), but not yet in the high run (0.63).
+
+**It is most likely numerical.**
+
+- Step 4 on square cells shows no such layer while the current is several cells deep: the first-cell α under the body is 1.00 at 5 and 10 s on both the 0.5 m and the 0.25 m mesh (central; `post/metrics.py --front-at 5 10 20` on the Step 4 reference runs).
+- Its thickness depends on the cell size: 3.5 cm with a 0.1 m first cell and 2.3 cm with a 0.05 m first cell (central, 120 s; see the mesh check).
+- A hypothesis, not checked: on a no-slip bottom the first cell centre moves slowly, so the bottom row of flat cells (10:1) fills more slowly than the rows above as the front advances, and the liquid overruns the air in that row.
+
+Some air entrainment at a plunging front may be physical.
+A 2 cm bubble rises through the central molasses at about 6 mm/s (Stokes), so entrained air could stay for minutes, but as bubbles, not as a continuous layer one cell thick.
+
+## Is the body a viscous film?
+
+A lubrication flow has a half-parabolic velocity profile, so its depth h and mean velocity ū fix the wall shear τ = 3μū/h and the surface velocity 3ū/2.
+The check compares the body columns with this profile and reports medians over them ([`film_check` L199–L236](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/post/metrics.py#L199-L236)).
+It also compares the simulated flux q = Σ α u Δy with the lubrication flux −g h³ ∂h/∂x / 3ν, with the slope fitted over ±10 m.
+
+| Central, t [s] | 10 | 30 | 60 | 120 | 300 | 600 |
+|---|---|---|---|---|---|---|
+| Re = ū h / ν | 160 | 7.1 | 0.24 | 0.74 | 0.62 | 0.42 |
+| Flux q against the lubrication flux | 14.0 | 8.3 | 1.22 | 1.25 | 1.18 | 1.05 |
+| First-cell shear μ u₁ / (Δy₁/2) against 3μū/h | 1.62 | 1.32 | 1.53 | 1.50 | 1.28 | 1.13 |
+| Surface velocity against 3ū/2 | 0.92 | 0.97 | 0.93 | 0.93 | 0.93 | 0.96 |
+| First-cell α | 0.53 | 0.52 | 0.53 | 0.56 | 0.84 | 0.89 |
+
+| At 120 s / 600 s | Low | Central | High |
+|---|---|---|---|
+| Re | 0.58 / 0.79 | 0.74 / 0.42 | 0.48 / 0.15 |
+| Flux against the lubrication flux | 0.99 / 1.05 | 1.25 / 1.05 | 1.25 / 1.24 |
+| First-cell shear against 3μū/h | 1.30 / 1.02 | 1.50 / 1.13 | 1.81 / 1.33 |
+| Surface velocity against 3ū/2 | 0.93 / 0.98 | 0.93 / 0.96 | 0.93 / 0.94 |
+| First-cell α | 0.74 / 0.96 | 0.56 / 0.89 | 0.44 / 0.63 |
+
+At 10 and 30 s the flow is still decelerating from the wave stage: it carries up to 14 times the flux that its slope could drive viscously.
+From 120 s on, the Reynolds number is below 1 and the flux is within 25 % of a viscous film in all three runs (at 60 s the low run still carries 1.95 times the lubrication flux, at Re = 1.7).
+The remaining excess of flux and wall shear follows the air at the bottom: both are largest where the first-cell α is lowest, and fall towards 1 as the bottom is wetted again (low at 600 s: 1.05 and 1.02).
+
+## Mesh check (central viscosity, 120 s)
+
+| | Step 5 mesh | `MESH_REFINE=0.5` |
+|---|---|---|
+| Time steps, CPU time (wall time) for 120 s | 11,542, 2,511 s (5,316 s) | 5,043, 281 s (412 s) |
+| Front speed 3–8 s [m/s] | 12.3 | 12.6 |
+| Front at x = 100 / 200 m [s] | 7 / 28 | 7 / 24 |
+| Front at t = 30 / 60 / 120 s [m] | 202.2 / 216.8 / 228.2 | 210.5 / 223.5 / 234.5 |
+| Depth at the wall at 120 s [m] | 0.73 | 0.73 |
+| First-cell α; air below the surface at 120 s [cm] | 0.56; 2.3 | 0.66; 3.5 |
+| Flux and first-cell shear against a viscous film at 120 s | 1.25, 1.50 | 1.17, 1.18 |
+
+The times and the CPU time of the Step 5 mesh are those of a separate 120 s run, identical to the first 120 s of the 600 s run.
+
+![Depth profiles of the central molasses at 10, 30 and 120 s on the Step 5 mesh and on a mesh twice as coarse: the bodies agree, the coarse front runs a few metres ahead](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/step5/mesh-check-profiles.svg)
+
+*Depth profiles of `case-step5-central` (solid) and `case-step5-central-coarse` (dashed) against Huppert's profile (dotted).*
+
+The coarse front runs 6–8 m (3–4 %) ahead at 30–120 s; the bodies and the depth at the wall agree.
+The arrival at 200 m differs by 4 s only because the front is then slow.
+The film-check ratios differ more, through the different air layers at the bottom.
+This is small against the spread of the viscosity variants (165–302 m at 120 s), so the Step 5 mesh is adequate for the front and the depth; the air layer, which changes with the mesh, is not converged.
+
+## Liquid area
+
+The liquid area deviates from 144 m² by at most 0.038, 0.016 and 0.010 m² (low, central, high), i.e. by at most 0.03 %.
+No written time step has α > 10⁻³ in the outlet column, so `post/metrics.py` reports no outflow.
+In the low run (session script on its first 120 s, not in the repository), about 0.009 m² is lost before 50 s while the outlet column holds no liquid (α < 10⁻⁴⁰), presumably through the bounding of α, which was not traced.
+From about 60 s on, traces of α ≈ 10⁻⁴ reach the outlet column and leave, about 0.015 m² by 120 s.
+They belong to the numerical film that the air drags ahead of the front (README, [Reference runs](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82/README.md#reference-runs)).
+
+## Cost and run length
+
+| | Low | Central | High |
+|---|---|---|---|
+| CPU time to 120 s / 120–300 s / 300–600 s [s] | 4,302 / 1,319 / 1,536 | 3,442 / 1,235 / 1,659 | 2,932 / 1,222 / 1,691 |
+| Time steps 120–300 s / 300–600 s | 4,664 / 6,001 | 4,230 / 6,001 | 4,253 / 6,001 |
+
+Until about 300 s the time step is set by the air, not by the liquid.
+In the central run at 60 and 120 s, air vortices left from the collapse reach 5.1 and 3.8 m/s near y ≈ 2.4 m, where the cells are 0.05 m tall; the Courant number of the liquid is only 0.03–0.07 (session script, not in the repository).
+After 300 s the time step stays at `maxDeltaT` = 0.05 s, so 100 s more cost 2,000 steps and about 0.5·10³ s of CPU time; running to 1200 s would add about an hour per run.
+
+The CPU time of the first 120 s was about a third higher in these runs than in separate 120 s runs of the day before (3,206, 2,511 and 2,230 s), with identical results; the cause was not investigated.
+Each run writes 601 compressed time directories, 2.9 GB.
 
 ## Open points
 
-- Runs on the Step 5 mesh (low, central, high): in progress; then the comparison of central with this coarse check.
-- Decision on the run length (120 s or longer) after those runs.
-- The viscous-film check is not part of `post/metrics.py` yet.
-- The outflow threshold of `post/metrics.py` misses the liquid traces that reach the outlet.
+- The cause of the trapped air at the bottom, and whether a mitigation is worth it (a thin pre-wetting film, isoAdvector, flatter or squarer bottom cells); to be filed as an issue.
+- The jump of the high-viscosity front at 53 s, its stepped tail and the ripples in the bodies.
+- The outflow threshold of `post/metrics.py` (α > 10⁻³) misses the traces that reach the outlet.
+- Cooling-driven thickening is not computed: the liquid cells cool by at most 0.015 K within 600 s; to be filed as an issue.
+- Step 5 is a 2D slice; the real flood spread in three dimensions.
 
 ## References
 
