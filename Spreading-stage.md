@@ -291,10 +291,10 @@ Each run writes 601 compressed time directories, 2.9 GB.
 
 ## Open points
 
-- The cause of the trapped air at the bottom, and whether a mitigation is worth it (a thin pre-wetting film, isoAdvector, flatter or squarer bottom cells); to be filed as an issue.
+- The cause of the trapped air at the bottom, and whether a mitigation is worth it (a thin pre-wetting film, isoAdvector, flatter or squarer bottom cells): [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6).
 - The jump of the high-viscosity front at 53 s, its stepped tail and the ripples in the bodies.
 - The outflow threshold of `post/metrics.py` (α > 10⁻³) misses the traces that reach the outlet.
-- Cooling-driven thickening is not computed: the liquid cells cool by at most 0.015 K within 600 s; to be filed as an issue.
+- Cooling-driven thickening is not computed: the liquid cells cool by at most 0.015 K within 600 s; the tasks before computing it are in [#7](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/7).
 - Step 5 is a 2D slice; the real flood spread in three dimensions.
 
 ## References
