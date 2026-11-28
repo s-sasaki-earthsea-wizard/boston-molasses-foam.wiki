@@ -3,7 +3,7 @@ Step 4 stops at 20 s because the layer is then only one or two cells thick on it
 
 **Status (2026-11-28).**
 The three viscosity variants ran to 600 s on the Step 5 mesh, and the central variant ran to 120 s on a coarser mesh as a mesh check.
-The runs are those of `make run-step5` at [commit ac3e70a](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82) on branch `feature/step5-spreading`.
+The runs are those of `make run-step5` at [commit ac3e70a](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82) on branch `feature/step5-spreading` ([PR #5](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/5)).
 Numbers and figures come from `post/metrics.py` at the same commit, unless a section says otherwise.
 
 The first version of this page (coarse mesh only) compared the simulated front with Huppert's nose x_N and read the film check without the air under the current; both are corrected below.
