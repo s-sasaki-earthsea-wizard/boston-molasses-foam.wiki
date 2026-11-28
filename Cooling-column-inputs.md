@@ -41,11 +41,12 @@ Decided in #9 on 2026-11-28; where a range is given, the scenario runs vary the 
 | Source | Time | Kind |
 |---|---|---|
 | *Boston American*, 15 Jan 1919, Final Edition Extra, p. 1 | "The catastrophe occurred shortly after 1 o'clock when a large number of workmen employed in the City Yard were eating their lunch." | Newspaper of the day |
+| *Boston American*, 15 Jan 1919, p. 2, col. 8 | "According to fire department officials, a large amount of [illegible] generated in the big receptacle, and at 1:10 exploded." | Newspaper of the day |
 | *Boston Daily Globe*, 16 Jan 1919, p. 1 | "...stalking through North End Park and Commercial st shortly after noon yesterday." | Newspaper of the next morning |
 | Mason, *Yankee*, January 1965 | "Up at fire headquarters, the first alarm came in at 12:40 p.m." | Later account; no source given |
 | APS press release, 21 Nov 2016 | "shortly after 12:40 pm local time" | Later account |
 
-No record of the fire alarm, the auditor's report of the later lawsuit or the inquest was found online.
+The finding of the inquest is quoted in *Engineering News-Record* (see [Temperature of the molasses in the tank](#temperature-of-the-molasses-in-the-tank)); no record of the fire alarm, the full inquest report or the auditor's report of the later lawsuit was found online.
 
 ### Clock
 
@@ -105,6 +106,21 @@ Monthly values for Boston, January 1919 (*Monthly Weather Review* 47(1), Table I
 | Snowfall; snow on the ground at the end of the month | 4.1 in; 0.4 in |
 
 The forecast printed by the *Boston American* on 15 January: "Boston and vicinity—Fair and colder tonight; Thursday fair; moderate west winds."
+
+## Temperature of the molasses in the tank
+
+No measurement of the temperature of the molasses on 15 January 1919 was found.
+The rule "air + 5 °C" of the column follows the APS press release of 2016, quoted on [[Molasses properties|Molasses-properties]]: "At the time of the collapse, molasses stored in the tank was likely warmer than the surrounding air by about 5 degrees Celsius. A fresh shipment of molasses had arrived from the Caribbean to top off the tank only two days prior, and it hadn't fully cooled to Boston winter temperatures."
+The release gives no source for this estimate.
+
+*Engineering News-Record* of 13 February 1919, p. 353, reports the filling and the inquest:
+
+> The tank was full, having been filled, for the first time in its history, two days before. It was 90 ft. in diameter by about 50 ft. high, and contained 48 ft. 10 in. of molasses when it burst. [...]
+> No evidence was found to show that explosion or external violence brought about the failure, though the molasses in the tank was in a process of fermentation at the time.
+
+The court found "that this tank was wholly insufficient in point of structural strength to handle its load" (same item).
+None of the records of 1919 that were read gives the temperature of the molasses or says that the new molasses was warm.
+The start at air + 5 °C therefore stays an assumption, shared by the runs of 15 January and 15 July.
 
 ## Summer comparison day, 15 July
 
@@ -258,7 +274,7 @@ For a range, daily mean soil temperatures of the U.S. Climate Reference Network 
 ## Credits and licences
 
 - The *Climatological Data*, the *Monthly Weather Review*, the Statutes at Large and the Public Works reports of the City of Boston (1918, 1919) are reproduced here only as short quotations.
-  Works of the U.S. Government have no copyright protection (17 U.S.C. § 105); the city reports and the newspapers of 1919 were published in the United States before 1931 and are in the public domain (Cornell University Library, *Copyright Term and the Public Domain*).
+  Works of the U.S. Government have no copyright protection (17 U.S.C. § 105); the city reports, the newspapers and *Engineering News-Record* of 1919 were published in the United States before 1931 and are in the public domain (Cornell University Library, *Copyright Term and the Public Domain*).
 - U.S. Climate Normals, as requested by NCEI: Palecki, Michael; Durre, Imke; Applequist, Scott; Arguez, Anthony; Lawrimore, Jay (2021). U.S. Climate Normals 2020: U.S. Hourly Climate Normals (1991-2020). Boston Logan International Airport, USW00014739. NOAA National Centers for Environmental Information. Dataset. https://doi.org/10.25921/e3zh-ag77. Accessed 2026-11-28.
   The daily normals are cited in the same form with https://doi.org/10.25921/d3w1-ef83.
 - U.S. Climate Reference Network, as requested by NCEI: Diamond, H. J., et al. (2013). U.S. Climate Reference Network after one decade of operations: status and assessment. *Bull. Amer. Meteor. Soc.*, 94, 489–498, doi:10.1175/BAMS-D-12-00170.1; for the soil data also Bell, J. E., et al. (2013). U.S. Climate Reference Network soil moisture and temperature observations. *J. Hydrometeorol.*, 14, 977–988, doi:10.1175/JHM-D-12-0146.1.
@@ -269,9 +285,10 @@ For a range, daily mean soil temperatures of the U.S. Climate Reference Network 
 
 Primary records of 1919:
 
-- *Boston American*, 15 January 1919, Final Edition Extra, p. 1 (lead article and "The Weather"). <https://archive.org/details/bostonamerican19190115> (p. 1 read)
+- *Boston American*, 15 January 1919, Final Edition Extra, p. 1 (lead article and "The Weather"). <https://archive.org/details/bostonamerican19190115> (p. 1 and p. 2, col. 8 read)
 - *Boston Daily Globe*, 16 January 1919, p. 1 (lead paragraph and "The Weather"). <https://commons.wikimedia.org/wiki/File:TheBostonDailyGlobe-frontpage-1919-1-16.jpg> (the two passages read)
 - U.S. Weather Bureau, *Climatological Data, New England Section*, January 1919, p. 6, "Daily Temperatures for January, 1919". <https://archive.org/details/climatologicalda3138unit>, page image <https://archive.org/download/climatologicalda3138unit/page/n11.jpg> (row "Boston", 12–17 January, read)
+- *Engineering News-Record* 82(7), 13 February 1919, p. 353, "Bursting of Molasses Tank in Boston Charged to Bad Design". <https://archive.org/details/sim_enr_1919-02-13_82_7> (item read)
 - U.S. Weather Bureau, *Monthly Weather Review* 47(1), January 1919, p. 54, Table I, Boston. <https://archive.org/details/sim_monthly-weather-review_1919-01_47_1> (row read)
 - NOAA Regional Climate Centers, ACIS, threaded record "Boston Area" (BOSthr), 12–17 January 1919. <https://data.rcc-acis.org/StnData?sid=BOSthr&sdate=1919-01-12&edate=1919-01-17&elems=maxt,mint,pcpn,snow,snwd> (read)
 - NOAA Central Library, U.S. Daily Weather Maps, 1919-01-01 to 1919-06-30 (placeholder sheet). <https://library.oarcloud.noaa.gov/docs.lib/htdocs/rescue/dwm/1919/19190101-19190630.pdf> (read)
