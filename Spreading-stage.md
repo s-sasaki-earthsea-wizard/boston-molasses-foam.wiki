@@ -19,7 +19,7 @@ The review of PR #5 found that the film check's "wall shear" was a ratio of shea
 - Huppert's front with a shifted time origin, fitted at 120 s, predicts the fronts at 600 s within 2.5 %.
 - During the wave stage the liquid traps air at the bottom: under the body of the current, the first cell holds 35–66 % air at 5 s and 26–56 % at 120 s.
   Through the α-weighted viscosity this layer is weak: in the viscous-film check its shear rate is above, and its stress below, that of a viscous film, as for a current that slips at the bottom.
-  It is most likely numerical; its effect on the front is estimated at 2–5 %, not measured.
+  It is most likely numerical; its effect on the front is estimated at 2–5 % here, and later test runs of the central variant put it at 5–8 % or less ([[Air under the molasses|Air-under-the-molasses]]).
 - On a mesh with every cell twice as large, the central front moves by 3–4 % at 30–120 s, and the depth at the wall does not change.
 - A 600 s run takes 1.6–2.0 h of CPU time and writes 2.9 GB; after 300 s the time step stays at `maxDeltaT`.
 
@@ -195,6 +195,7 @@ A film with slip length b carries 1 + 3b/h times the flux of a no-slip film, her
 It also shows the weak layer directly: at 120 s the first-cell shear rate is 1.30, 1.50 and 1.81 times that of a viscous film, but the first-cell stress, with the mixture viscosity, only 0.91, 0.79 and 0.80 times.
 If the extra flux acted like a viscosity lower by that factor, Huppert's front (∝ ν^{−1/5}) would move 2–5 % further.
 This is an estimate, not a measurement.
+Test runs with a wetted ground (2026-12-11) put the 0.25 m front of the central run 5–8 % shorter at 60 s, part of it from molasses lost as spray: [[Air under the molasses|Air-under-the-molasses]].
 
 **Later the air rises into the layer.**
 At x ≈ 100 m in the low and central runs, the air sits in the first cell at 120 s, its centroid 2.5 cm above the bottom.
@@ -205,7 +206,8 @@ The bottom is then wetted again in the low and central runs (first-cell α 0.96 
 
 - Step 4 on square cells shows no such layer while the current is several cells deep: the first-cell α under the body is 1.00 at 5 and 10 s on both the 0.5 m and the 0.25 m mesh (central; `post/metrics.py --front-at 5 10 20` on the Step 4 reference runs).
 - The air in the first cell depends on the cell size: 3.4 cm in a 0.1 m first cell and 2.2 cm in a 0.05 m one (central, 120 s; 3.5 and 2.3 cm below the surface; see the mesh check).
-- A hypothesis, not checked: on a no-slip bottom the first cell centre moves slowly, so the bottom row of flat cells (10:1) fills more slowly than the rows above as the front advances, and the liquid overruns the air in that row.
+- On a no-slip bottom the first cell centre moves slowly, so the bottom row of flat cells (10:1) fills more slowly than the rows above as the front advances, and the liquid overruns the air in that row.
+  This was a hypothesis in the first version of this page; it was confirmed on 2026-12-11 ([[Air under the molasses|Air-under-the-molasses]]).
 
 Some air entrainment at a plunging front may be physical.
 A 2 cm bubble rises through the central molasses at about 6 mm/s (Stokes), so entrained air could stay for minutes, but as bubbles, not as a continuous layer one cell thick.
@@ -293,7 +295,7 @@ Each run writes 601 compressed time directories, 2.9 GB.
 
 ## Open points
 
-- The cause of the trapped air at the bottom, and whether a mitigation is worth it (a thin pre-wetting film, isoAdvector, flatter or squarer bottom cells): [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6).
+- The air at the bottom: its cause is known, and a wall condition tried against it is not a fix ([[Air under the molasses|Air-under-the-molasses]]). Not tried: a thin pre-wetting film, isoAdvector, flatter or squarer bottom cells. [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6).
 - The jump of the high-viscosity front at 53 s, its stepped tail and the ripples in the bodies.
 - The outlet-column threshold of `post/metrics.py` (α > 10⁻³, `outlet_wetting_time`) misses the traces that reach the outlet, and the flux through the outlet is not measured.
 - Cooling-driven thickening is not computed: the liquid cells cool by at most 0.015 K within 600 s; the tasks before computing it are in [#7](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/7).

@@ -131,7 +131,7 @@ What it changes is how stiff the molasses becomes at the bottom and at the surfa
 - **A Newtonian current never stops.**
   What stops a real one, such as a yield stress, surface tension once the layer is millimetres thin (the capillary length of the molasses is about 2 mm, [`scripts/set_step.sh` L117](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/44db6d28798b0148cf5f8c2baced7a0e80f45b37/scripts/set_step.sh#L117)) or cooling, is in neither Huppert's solution nor the runs.
 - **The bottom is flat, horizontal and no-slip.**
-  The air trapped under the current in the runs acts like a slip layer, estimated at 2–5 % on the front ([Spreading stage, Air under the current](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/wiki/Spreading-stage#air-under-the-current), [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6)).
+  The air trapped under the current in the runs acts like a slip layer, estimated at 2–5 % on the front ([Spreading stage, Air under the current](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/wiki/Spreading-stage#air-under-the-current)) and at 5–8 % or less from test runs of the central variant at 60 s ([[Air under the molasses|Air-under-the-molasses]], [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6)).
 - **The slice is 2D.**
   It keeps the area per unit width.
   A current of fixed volume V that spreads radially grows as r_N = 0.894 (g V³ t / 3ν)^{1/8} and thins as t^{−1/4}, so it slows down sooner; the constant was derived here in the same way as the 2D one.
