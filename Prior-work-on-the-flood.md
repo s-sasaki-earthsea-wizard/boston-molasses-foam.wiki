@@ -69,12 +69,18 @@ The slides give no Reynolds number.
 
 Radius of the current (read off):
 
-| Time | Model | Radius | Mean depth |
+| Time | Model | Radius | Mean depth, as plotted |
 |---|---|---|---|
 | 35 s | Inertial (backup slide) | 118 m | — |
 | ~35 s (start of the curve) | Viscous | 77 m | 0.52 m |
 | 1 h | Viscous | 141 m | about 0.16 m |
 | 2.8 h | Viscous | 160 m | about 0.12 m |
+
+The slide does not say which viscosity the viscous curve uses.
+It is consistent with 30 Pa s: with ρ = 1430 kg/m³, Huppert's formula then gives 79, 141 and 160 m at 35 s, 1 h and 2.8 h.
+
+The depths on the slide are about 1.1 times the volume divided by the area of the circle, which is 0.47, 0.14 and 0.11 m.
+A likely reason is an average along the radius instead of over the area, which for Huppert's profile is 1.12 times as large.
 
 The two models do not meet: at 35 s, the inertial one is about 40 m ahead of the viscous one.
 The slides do not comment on this.
@@ -132,6 +138,7 @@ Values shown in the map clip on Ward's site (read off):
 | 10 min 12 s | 0.08 m/s | 0.28 m | 0.020 km² |
 
 - The clip does not label these values. "Mean" is our reading: the depth equals the second of the two displayed volumes divided by the area.
+- The last two rows do not agree. Depth times area is about 8,500 m³ at 52 s, 4,800 m³ at 5 min 12 s and 5,600 m³ at 10 min 12 s, and the volume on land is unlikely to grow again. One of the two was probably misread; not checked against the clip again.
 - In the plotted cross-section the front covers about 16 m between 3 and 6 s, or 5–6 m/s. The colour scale of the map ends at 4 m/s, so the fastest speed elsewhere cannot be read.
 - The flooded area stops growing after about 4 minutes. A circle of 0.020 km² has a radius of 80 m.
 - The video states that "a time-dependent viscosity is not needed to explain the flood itself", and that cooling mattered for the rescue.
