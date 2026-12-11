@@ -10,7 +10,7 @@ These pages hold background and design notes that are too long for the README: t
 - [[Spreading after ten minutes|Spreading-after-ten-minutes]]: why the Step 5 runs stop at 600 s: the current then follows Huppert's t^{1/5} law with a shifted time origin; the fronts and depths it gives over 12 h, and how little the viscosity (the season, the cooling of the column) moves the front
 - [[Cooling column inputs|Cooling-column-inputs]]: inputs of the 1D cooling column (#9) and their sources: the time and the weather of the flood (the clock of 1919 included), the summer comparison day, the terms of the surface energy balance, the surface of the molasses and the ground under it
 - [[Why convection coefficients differ|Why-convection-coefficients-differ]]: why the correlations for the convective coefficient of a surface in the wind differ by a factor of three, and which forms the cooling column uses
-- [[Cooling column results|Cooling-column-results]]: the 1D column runs of #9 for 15 January 1919 and 15 July: viscosity of layers of 2 cm to 1 m over 12 h, at the bottom and the surface, which inputs matter, and the numerical checks
+- [[Cooling column results|Cooling-column-results]]: the 1D column runs of #9 for 15 January 1919 and 15 July: viscosity of layers of 2 cm to 1 m over 12 h, at the bottom and the surface, which inputs matter, and the numerical checks; heat maps of a 10 cm layer as an animation
 
 ## Decision records
 

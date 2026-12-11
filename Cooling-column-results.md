@@ -1,7 +1,7 @@
 Results of the 1D cooling column of [#9](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/9): a layer of molasses at rest on the street, from the collapse at 12:40 EST for 12 h, on 15 January 1919 and on 15 July.
 The inputs and their sources are on [[Cooling column inputs|Cooling-column-inputs]]; the choice of the convection forms, on [[Why convection coefficients differ|Why-convection-coefficients-differ]]; why a 1D column, in [[ADR-0001|ADR-0001-Cooling-check-with-a-1D-column]].
 
-All numbers and figures on this page come from `make cooling-runs` at [`3671e3f`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/3671e3f7c17df51885d283c09a930b6393f13bc6/cooling), committed in [`7145e20`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7145e205cbc07cff7d7e797cec9b1e2dc4e96d58/docs/cooling/summary.json) (`docs/cooling/summary.json` and `docs/media/cooling-*.svg`), rounded from the unrounded results.
+All numbers and figures on this page, except the [heat maps](#heat-maps-of-the-12-h), come from `make cooling-runs` at [`3671e3f`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/3671e3f7c17df51885d283c09a930b6393f13bc6/cooling), committed in [`7145e20`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7145e205cbc07cff7d7e797cec9b1e2dc4e96d58/docs/cooling/summary.json) (`docs/cooling/summary.json` and `docs/media/cooling-*.svg`), rounded from the unrounded results.
 The figures here are copies of those files.
 What changed since the first version of this page is under [Revisions](#revisions).
 
@@ -46,6 +46,21 @@ Four measures of the layer:
 - **contact**: at the bottom of the molasses, on the street;
 - **mean**: the mean of μ over the depth;
 - **flow-weighted**: the viscosity of a uniform layer that carries the same flux in a slow gravity-driven flow, H³ / (3 ∫₀ᴴ (H − z)² / μ dz) with z up from the street. The shear stress of such a flow grows linearly with the depth, so the weight (H − z)² puts 7/8 of it on the lower half.
+
+## Heat maps of the 12 h
+
+![Animation of a 10 cm layer from 12:40 to 00:40, 15 January 1919 (left) and 15 July (right): maps of viscosity and temperature against time and height, and the heat into the molasses. In January the bottom is thicker from the start and the top thickens from before sunset; in July the afternoon sun thins the upper part to about a tenth, and the top thickens only after sunset](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/cooling/cooling-heatmap.gif)
+
+The base run of a 10 cm layer, 25 simulated minutes per second (`make readme-cooling-gif` at [`59ff29e`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/59ff29e9273425fa4080a9cb090e3747e4db5aee/cooling), merged with [#18](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/18)).
+"Whole layer" is the flow-weighted viscosity; the temperature maps add the top 10 cm of the ground.
+The heat into the molasses comes from the sun, from the air and the sky (convection and net long-wave), and from the ground, whose curve starts below the axis.
+
+How to read it:
+
+- **The colours compare each day with its own start.** The same colour does not mean the same viscosity: the molasses starts at 48 Pa s in January and 6.7 Pa s in July (central μ₀).
+- **January does not lose heat faster than July; it gains less before the night.** The net loss at the surface is larger in July, at sunset (138 against 99 W/m²) and at 00:40 (64 against 51 W/m²; [Surface heat balance](#surface-heat-balance)), because the surface is warmer.
+  What sets January apart is the weak sun, the early sunset (16:35 against 19:20) and the cold street, which thickens the bottom on contact.
+- The same heat maps for another layer: `make cooling-anim COOLING_ANIM_ARGS='--thickness 0.02'`; an mp4 for slides comes with it.
 
 ## Viscosity over the first 12 h
 
@@ -182,6 +197,7 @@ Fluxes out of the surface of a 10 cm layer [W/m²]; the absorbed sun is a gain:
 
 ## Revisions
 
+- 2026-12-11: the [heat maps](#heat-maps-of-the-12-h) of [#12](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/12) added; nothing else changed.
 - 2026-11-29, after the review of [#11](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/11): outputs of `3671e3f`, with the same viscosity ratios and doubling times as `f01febf`.
   The first version rounded some values of `summary.json`, given to three digits, a second time; they are now rounded from the unrounded results: ×1.72 and ×2.55 for 10 cm in January (was ×1.73, ×2.54), ×1.62 for the July contact (×1.61), 43 min after sunset (42 min), ×4.46 in the table of the paths (×4.47), and in the sensitivity table, beside the base row, eight cells of July and the January albedo 0.10 at 00:40 (×2.55, was ×2.56).
   Added: the July doubling with other grounds, the July sensitivity, the first 10 minutes, the numerical checks over all base runs, the new measure of the heat budget, the record at t = 0+ and the fit range of B.
