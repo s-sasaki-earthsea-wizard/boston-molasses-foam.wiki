@@ -49,7 +49,7 @@ Four measures of the layer:
 
 ## Heat maps of the 12 h
 
-![Animation of a 10 cm layer from 12:40 to 00:40, 15 January 1919 (left) and 15 July (right): maps of viscosity and temperature against time and height, and the heat into the molasses. In January the bottom is thicker from the start and the top thickens from before sunset; in July the afternoon sun thins the upper part to about a tenth, and the top thickens only after sunset](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/cooling/cooling-heatmap.gif)
+![Animation of a 10 cm layer from 12:40 to 00:40, 15 January 1919 (left) and 15 July (right): maps of viscosity and temperature against time and height, and the heat into the molasses. In January the bottom is thicker from the start and the top passes its starting viscosity at 15:47, before sunset; in July the afternoon sun thins the surface to about a tenth, and the top is back at its starting viscosity 20 min before sunset](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/cooling/cooling-heatmap.gif)
 
 The base run of a 10 cm layer, 25 simulated minutes per second (`make readme-cooling-gif` at [`59ff29e`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/59ff29e9273425fa4080a9cb090e3747e4db5aee/cooling), merged with [#18](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/18)).
 "Whole layer" is the flow-weighted viscosity; the temperature maps add the top 10 cm of the ground.
