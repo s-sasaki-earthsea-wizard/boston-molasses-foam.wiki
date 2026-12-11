@@ -191,7 +191,7 @@ The initial condition for the flow: a tank 50 ft (15 m) high, 90 ft (27 m) acros
 
 These are observations, not decisions.
 
-- **Viscosity.** Our `low`, `central` and `high` (20, 55 and 200 Pa s at 10 °C) lie above the 3.7 Pa s that Sharp et al. measured at 10 °C. Only `low` lies inside their 6–30 Pa s. Our values come from sugar-industry correlations for 76–80 % dry substance, and their sample has an unknown solids content, so neither is the 1919 molasses. A variant at about 6 Pa s would cover their range.
+- **Viscosity.** Our `low`, `central` and `high` (20, 55 and 200 Pa s at 10 °C) lie above the 3.7 Pa s that Sharp et al. measured at 10 °C. Only `low` lies inside their 6–30 Pa s. Our values come from sugar-industry correlations for 76–80 % dry substance, and their sample has an unknown solids content, so neither is the 1919 molasses. A variant at about 6 Pa s, which would cover their range, is planned once the air under the current ([#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6)) is settled.
 - **Temperature dependence.** Exp 2 rises by a factor of 3.9 from 10 to 0 °C, which is B ≈ 1.06 × 10⁴ K. We use 8.5 × 10³ K, from the factor of 3 in the press release. Both are inside our range of 7 × 10³–1.2 × 10⁴ K.
 - **Newtonian law.** n ≈ 0.93 supports it better than the n = 0.75–0.84 on [[Molasses properties|Molasses-properties]].
 - **Transition.** Their formula gives 40, 28 and 19 s for our three variants (ρ = 1430 kg/m³, 8,700 m³), all well inside the 600 s runs.

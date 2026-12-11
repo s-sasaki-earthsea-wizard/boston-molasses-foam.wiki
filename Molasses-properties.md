@@ -1,17 +1,18 @@
 This page collects literature values for the liquid properties of Step 4 (molasses) and records where each number comes from.
 It was written to replace the placeholder values of plausible magnitude that `scripts/set_step.sh` used for Step 4.
 The values in the last section were applied to [`scripts/set_step.sh`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ed1fc7dfc4d02d08e120491a110c1a723413210b/scripts/set_step.sh#L78-L108) on 2026-11-27 (branch `feature/molasses-properties`, [commit ed1fc7d](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ed1fc7dfc4d02d08e120491a110c1a723413210b)).
-Step 4 has not been re-run with them yet.
+The runs of Steps 4 and 5 in the [README](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/4c2c0647784b97a0fac17452f6559e47f84875fe/README.md#molasses-property-sources) use them.
 
 The survey was done on 2026-11-27.
+On 2026-12-11 the slides of Sharp, Kennedy & Rubinstein (2016) were found and their measurements added; the values for Step 4 were not changed.
 Each reference at the end says whether it was read in full, read in part, or only cited through another source.
 Tabulated values were computed from the formulas on this page.
 
 ## In short
 
 - **No source describes the 1919 molasses itself.** It was cane blackstrap (final) molasses, stored for distillation into industrial alcohol. Its dry substance, purity and viscosity were not published. All values below are for cane final molasses in general.
-- **Viscosity is the dominant uncertainty.** Correlations and measurements for final molasses give roughly 10–70 Pa s at 20 °C and 20–200 Pa s at 10 °C, depending mainly on the dry substance. The former placeholder `mu0 = 5 Pa s` (at 20 °C) was at or below the low end.
-- **The temperature dependence is better constrained.** Sharp, Kennedy & Rubinstein (2016) report that cooling blackstrap molasses from 10 to 0 °C triples its viscosity. In the solver's Andrade law this is B ≈ 8.5 × 10³ K, about 15 % below the former placeholder `B = 1.0e4 K`.
+- **Viscosity is the dominant uncertainty.** Correlations and measurements for final molasses give roughly 10–70 Pa s at 20 °C and 20–200 Pa s at 10 °C, depending mainly on the dry substance. The former placeholder `mu0 = 5 Pa s` (at 20 °C) was at or below the low end. The one measurement made for the flood is lower still: about 3.7 Pa s at 10 °C (Sharp et al.).
+- **The temperature dependence is better constrained.** Sharp, Kennedy & Rubinstein (2016) report that cooling blackstrap molasses from 10 to 0 °C triples its viscosity. In the solver's Andrade law this is B ≈ 8.5 × 10³ K, about 15 % below the former placeholder `B = 1.0e4 K`. Their plotted measurements give B ≈ 1.06 × 10⁴ K over the same 10 degrees.
 - **Density, specific heat and conductivity are known to about 10 %.** Sugar-industry correlations give ρ ≈ 1430 kg/m³, Cp ≈ 2.0–2.1 kJ/kg/K and κ ≈ 0.30–0.32 W/m/K at 80 % solids and 0–20 °C. The former placeholders for Cp (2300) and κ (0.35) were 10–15 % too high.
 - **Surface tension does not matter on this mesh.** The capillary length is about 2 mm, far below the 0.5 m cells.
 - **The former initial molasses temperature of 20 °C was probably too warm.** Sharp et al. state that the molasses was about 5 °C warmer than the air, and the air reached 6 °C that day. That points to about 10 °C.
@@ -88,7 +89,7 @@ Molasses is slightly shear-thinning:
 - Shah (2017) measured South African final molasses at 30 °C with a pipeline viscometer and found power-law indices n = 0.75–0.83 (Table 3-6).
 - The Broadfoot & Steindl correlation below contains a factor γ̇^−0.16, i.e. n = 0.84.
 - Rackemann (2005) summarises molasses as "sometimes [...] considered Newtonian [...] or approaching Newtonian especially at high shear rates [...] but usually is considered slightly pseudo plastic", and notes that entrained air makes molasses deviate from Newtonian behaviour.
-- The APS press release (2016) states that at "the temperatures relevant to the Boston Molasses Flood, this effect is extremely small. It turns out that temperature has a much greater effect."
+- The APS press release (2016) states that at "the temperatures relevant to the Boston Molasses Flood, this effect is extremely small. It turns out that temperature has a much greater effect." The slides of the talk give n ≈ 0.93.
 
 The solver is Newtonian, so μ has to be taken at a representative shear rate.
 The collapse has U/h of order 1–10 s⁻¹ in the bulk (U ≈ 15–20 m/s, h ≈ 2–12 m), and more near the bed.
@@ -98,7 +99,7 @@ Between 1 and 100 s⁻¹ the factor γ̇^−0.16 changes μ by a factor of 2.1.
 ### Temperature dependence: Sharp, Kennedy & Rubinstein (2016)
 
 Jordan Kennedy (Harvard) measured blackstrap molasses for this study of the flood.
-The only quantitative statement available is from the APS press release:
+The APS press release states:
 
 > Cooling molasses from 10 to 0 degrees Celsius increases its viscosity by a factor of 3, and as the molasses cools further, the increase in viscosity becomes more extreme.
 
@@ -109,8 +110,19 @@ B = \frac{\ln 3}{1/273.15 - 1/283.15} \approx 8.5 \times 10^{3}\ \mathrm{K}
 \qquad (E_a \approx 71\ \mathrm{kJ/mol})
 ```
 
-The data behind it are not published; the conference abstract exists, but no paper was found.
-"More extreme" below 0 °C means that a single B fitted at 0–10 °C underestimates the thickening below freezing.
+No paper was found, but the [slides of the talk](https://www.dropbox.com/s/soi8dqlzfmd1q0q/NSharp_APS2016_Molasses.pptx?dl=0) plot the measurements.
+The table lists the run that covers 10 °C (Exp 2, at 1.5 s⁻¹), read off the plot by us:
+
+| | −5 °C | 0 °C | 5 °C | 10 °C |
+|---|---|---|---|---|
+| μ [Pa s] | 39 | 15 | 6.9 | 3.7 |
+
+- **Temperature.** The viscosity rises by a factor of 3.9 from 10 to 0 °C, or B ≈ 1.06 × 10⁴ K. Over the 5-degree steps from 10 to −5 °C, B is about 1.0, 1.1 and 1.4 × 10⁴ K, so a single B fitted at 0–10 °C underestimates the thickening below freezing.
+- **Scatter.** The three runs on the slides differ by a factor of 3 at 0 °C (4.6, 10 and 15 Pa s).
+- **Level.** 3.7 Pa s is about a fifth of the lowest value used for Step 4. The slides estimate 6–30 Pa s for the molasses at the collapse.
+- **Sample.** Its solids content is not given, and the Broadfoot & Steindl correlation below cannot supply it: 3.7 Pa s at 10 °C and 1.5 s⁻¹ would mean DS ≈ 71 % (at P = 40 %), where the correlation gives a factor of only 2.0 between 10 and 0 °C.
+
+The rest of the slides is described on [[Prior work on the flood|Prior-work-on-the-flood]].
 
 ### Broadfoot & Steindl (1980) correlation
 
@@ -187,10 +199,12 @@ Moved to 10 °C with B = 8.5 × 10³ K (factor 7.2) and to γ̇ = 10 s⁻¹ (fac
 | Broadfoot & Steindl, DS 76–80 %, P 35–40 %, γ̇ = 10 s⁻¹ | 20–206 | 8.5–68 |
 | Broadfoot & Steindl, DS 78 %, P 40 %, γ̇ = 10 s⁻¹ (matches Sharp et al.'s factor of 3) | 54 | 21 |
 | Shah (2017), ~81 Brix, moved from 30 °C with B = 8.5e3 K | 48–129 | — |
+| Sharp et al. (2016), slides, Exp 2, 1.5 s⁻¹ (found on 2026-12-11) | 3.7 | — |
 | Former placeholder (μ0 = 5 Pa s at 20 °C, B = 1.0e4 K) | 17 | 5 |
 
 A central estimate is μ ≈ 55 Pa s at 10 °C, equivalent to μ0 ≈ 20 Pa s at T0 = 20 °C with B = 8.5 × 10³ K.
 The uncertainty is about a factor of 3 either way, because the solids content of the 1919 molasses is unknown.
+This estimate predates the slides of Sharp et al., whose sample is far thinner; which of the two is closer to the 1919 molasses is not known.
 
 ## Density
 
@@ -309,20 +323,20 @@ At 20 °C the three variants correspond to about 7, 20 and 70 Pa s.
 ## Open points
 
 - **Composition of the 1919 molasses.** No dry substance or purity was found for the Boston molasses. Trade statements such as a 79.5 Brix price basis were found only in secondary sources and were not verified.
-- **Sharp et al. (2016) data.** Only the press release and a truncated conference abstract are available.
+- **Sharp et al. (2016) data.** Read off the plots of the slides; no table, no solids content and no paper were found. The variants of Step 4 start at 20 Pa s and miss the lower part of their 6–30 Pa s; a variant at about 6 Pa s is planned.
 - **Original papers not read.** Broadfoot & Steindl (1980), Rouillard & Koenig (1980), Rouillard (1985), Watson (1986), Hugot (1972) and Janovskii & Archangelskii (1928) were not obtained. Their formulas come from Rackemann (2005) and Shah (2017).
 - **Inconsistent citations.** The two theses give different volumes for the same papers: Rackemann gives 7 and Shah 17 for Broadfoot & Steindl (1980), and Rackemann gives 24 and Shah 54 for Rouillard & Koenig (1980).
 - **Other molasses data not used.**
   - Bhamidipati et al. (2011) measured blackstrap molasses with an ARES rheometer, but the paper is closed access and was not read.
   - Bofo et al. (2016) cover only 20–70 °Brix, below blackstrap.
-- **Shear thinning.** The measurements at 30 °C show n ≈ 0.8, while the APS press release calls the effect "extremely small" at flood temperatures. Entrained air could explain part of the difference; this is not resolved.
+- **Shear thinning.** The measurements at 30 °C show n ≈ 0.8, while Sharp et al. give n ≈ 0.93 and the APS press release calls the effect "extremely small" at flood temperatures. Entrained air could explain part of the difference; this is not resolved.
 - **Below 0 °C.** One Arrhenius constant underestimates the thickening, as Sharp et al. point out. This matters only for runs long enough to cool the liquid below freezing.
 
 ## References
 
 Event and temperature dependence:
 
-- Sharp, N., Kennedy, J., & Rubinstein, S. (2016). *In a sea of sticky molasses: The physics of the Boston Molasses Flood.* 69th Annual Meeting of the APS Division of Fluid Dynamics, Portland, OR, abstract L27.00008. <https://meetings-archive.aps.org/dfd/2016/l27/8> (abstract page read; the abstract text is truncated there)
+- Sharp, N., Kennedy, J., & Rubinstein, S. (2016). *In a sea of sticky molasses: The physics of the Boston Molasses Flood.* 69th Annual Meeting of the APS Division of Fluid Dynamics, Portland, OR, abstract L27.00008. <https://meetings-archive.aps.org/dfd/2016/l27/8> (abstract page read; the abstract text is truncated there). [Slides](https://www.dropbox.com/s/soi8dqlzfmd1q0q/NSharp_APS2016_Molasses.pptx?dl=0), linked from [Sharp's CV](http://nicolesharp.com/about/cvresume/) (read in full)
 - American Physical Society (2016). *Molasses Creates a Stick Situation [sic]: Physics Meets History in Study of the Boston Molasses Flood of 1919.* Press release, 21 November 2016. [PDF](https://higherlogicdownload.s3.amazonaws.com/APS/22d184d0-d6d2-4493-97da-847d341d3d82/UploadedImages/Documents/Molasses-Creates-a-Stick-Situation.pdf) (read in full)
 - Fishwick, T. (2018). A sticky problem – new light shone on Boston's great molasses spillage. *Loss Prevention Bulletin*, 264, 24–28. IChemE. [PDF](https://www.icheme.org/media/7207/lpb264_pg24.pdf) (read in full)
 - NOAA Regional Climate Centers, Applied Climate Information System (ACIS). Daily maximum, minimum and mean temperature of the threaded record "Boston Area" (`BOSthr`), 10–17 January 1919, queried on 2026-11-27 from <https://data.rcc-acis.org/StnData>. Threaded records (ThreadEx) are maintained by the Northeast Regional Climate Center. No terms-of-use or citation page could be read on rcc-acis.org.
