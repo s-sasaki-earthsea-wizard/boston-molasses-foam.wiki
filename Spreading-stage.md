@@ -1,7 +1,7 @@
 This page records the evaluation of Step 5, the spreading of the molasses after the dam-break wave.
 Step 4 stops at 20 s because the layer is then only one or two cells thick on its 0.5 m mesh (README, [Known limitations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/README.md#known-limitations)); Step 5 continues on a longer domain with cells that are ten times thinner near the bottom.
 
-**Status (2026-11-28).**
+**Status (2026-11-28; the section [The real tank (#15)](#the-real-tank-15) added on 2026-12-14).**
 The three viscosity variants ran to 600 s on the Step 5 mesh, and the central variant ran to 120 s on a coarser mesh as a mesh check.
 The runs are those of `make run-step5` at [commit ac3e70a](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82) on branch `feature/step5-spreading` ([PR #5](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/5)).
 Numbers and figures come from `post/metrics.py` at [commit 7ff074b](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/7ff074b7567de22f2f024e62f7a9cef74bb2864f), after the review of PR #5 and the merge of the review fixes of #4, unless a section says otherwise; the case and the solver are the same at both commits.
@@ -293,13 +293,30 @@ After 300 s the time step stays at `maxDeltaT` = 0.05 s, so 100 s more cost 2,00
 The CPU time of the first 120 s was about a third higher in these runs than in separate 120 s runs of the day before (3,206, 2,511 and 2,230 s), with identical results; the cause was not investigated.
 Each run writes 601 compressed time directories, 2.9 GB.
 
+## The real tank (#15)
+
+Steps 4 and 5 start from a block of 12 m × 12 m against a wall; the tank of 1919 was a cylinder 13.716 m in radius with 14.88 m of molasses.
+[#15](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/15) ran Step 5 with these dimensions as a 5° wedge about the axis of the tank (radial spreading) and as a 2D slice, on a first cell of 0.05 m (the decision of [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6)).
+Commands, table and figures: README, [The real tank: results](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/c39c828975589246ecf0dff7a7af58659d8c46e1/README.md#the-real-tank-results).
+
+- **Radial spreading wins far from the tank.** At 600 s the central wedge's front at 0.1 m is at 110 m, 0.32 times as far as in the slice (347 m); on the axis the layer is 0.31 m deep against 0.72 m at the wall of the slice.
+- **The front at 0.25 m of a wedge is not a distance reached.** It goes back once the layer thins below 0.25 m behind it (low: from 98 m at 12.5 s, none left from 355.5 s on; central: from 85 m at 17 s), so the distance reached is the front at 0.1 m, which advances in every run up to 600 s.
+- **Huppert's axisymmetric current** of the same volume, r_N = 0.894 (g V³ t / 3ν)^(1/8), plays the part of the planar current here: the wedges leave the wave stage 22–33 % ahead of it at 0.1 m (30 s) and are 7–8 % ahead at 600 s, approaching it from above as the planar runs do.
+- **Size of the tank.** On the same first cell, the front at 0.25 m of the slice is 1.27–1.29 times that of Step 5 central from 30 to 600 s; Huppert's planar front, x_N ∝ A^(3/5), gives 1.23 for the larger area (204.2 against 144 m²).
+- **Air at the bottom.** As on the Step 5 mesh: first-cell α 0.49–0.78 under the body at 30 s; the low wedge is wetted by 120 s, the high one not by 600 s (α 0.56).
+
+The mesh check of the wedge (central, Δx halved, 60 s) moves the front at 0.25 m by −2.6 to +1.7 % and the front at 0.1 m by −3.9 to −1.1 % between 3 and 60 s.
+On a first cell of 2 mm the wedge rides on a film of air and a thin sheet reaches the outlet at 124.5 s, as in the 2D runs ([[Air under the molasses|Air-under-the-molasses]]).
+
+The wedge is a tank that opens on all sides at once, without buildings or streets.
+
 ## Open points
 
 - The air at the bottom: its cause is known, and a wall condition tried against it is not a fix ([[Air under the molasses|Air-under-the-molasses]]). Not tried: a thin pre-wetting film, isoAdvector, flatter or squarer bottom cells. [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6).
 - The jump of the high-viscosity front at 53 s, its stepped tail and the ripples in the bodies.
 - The outlet-column threshold of `post/metrics.py` (α > 10⁻³, `outlet_wetting_time`) misses the traces that reach the outlet, and the flux through the outlet is not measured.
 - Cooling-driven thickening is not computed: the liquid cells cool by at most 0.015 K within 600 s; the tasks before computing it are in [#7](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/7).
-- Step 5 is a 2D slice; the real flood spread in three dimensions.
+- Step 5 is a 2D slice; the wedge of [The real tank (#15)](#the-real-tank-15) spreads radially, but opens on all sides at once, without buildings or streets.
 
 ## References
 
