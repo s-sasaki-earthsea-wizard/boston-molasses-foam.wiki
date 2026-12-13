@@ -2,10 +2,10 @@ In the VOF runs a layer of air stays between the spreading molasses and the grou
 This page records why the air gets there, a wall condition that was tried against it, and what the air means for the fronts.
 How much air there is in the Step 5 runs is on [[Spreading stage|Spreading-stage]].
 
-**Status (2026-12-11).**
+**Status (2026-12-13).**
 The cause is found.
 The wall condition tried here is not a fix.
-What to do about the air is proposed at the end of this page and not decided yet; #6 is still open.
+Decided: the runs keep the no-slip ground and a first cell of 50 mm, and the air stays as a known limitation; #6 is closed (see [Decision](#decision-2026-12-13)).
 
 ## In short
 
@@ -13,7 +13,7 @@ What to do about the air is proposed at the end of this page and not decided yet
 - **The air then stays**, because air and molasses in one cell move with one velocity.
 - **A finer mesh makes it worse in one respect.** With a first cell of 2 mm, a thin sheet of molasses shoots ahead of the body on a film of air. It is a numerical artefact.
 - **A ground that only brakes the cells filled with molasses wets the ground** when the first cell is 0.05–0.1 m. With 2 mm the sheet is still there, and faster.
-- **Effect on the front.** With a wetted ground, the 0.25 m front at 60 s is 5–8 % shorter than with the no-slip ground on the same mesh. Part of this is molasses that leaves the body as spray, so the effect of the air alone is probably smaller.
+- **Effect on the front.** In the planar Step 5 runs with a wetted ground, the 0.25 m front at 60 s is 5–8 % shorter than with the no-slip ground on the same mesh. Part of this is molasses that leaves the body as spray, so the effect of the air alone is probably smaller.
 
 ## Why the air gets under the molasses
 
@@ -153,18 +153,40 @@ The condition even lets the body follow the sheet.
 
 **Refining the first cell is not a fix either.**
 The slower first row of a finer mesh lets in relatively more air: a₁ falls from 0.54 to 0.07.
+The air under the body is thinner with 2 mm (0.8 cm against 2.4 cm at 60 s), but the cells at the ground are nearly pure air, so they lubricate more.
 
-## What follows
+## Decision (2026-12-13)
 
-Proposed on 2026-12-11, not decided yet:
+Proposed on 2026-12-11 and decided on 2026-12-13.
 
-1. **Keep the no-slip ground and a first cell of 50 mm** for the results of #15 and [#16](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/16), and state that the 0.25 m front may be up to 5–8 % too far because of the air.
-2. **Ground cooling ([#7](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/7)).** The air insulates the molasses from the ground. One idea is to take the temperature of the lowest molasses, above the air, for the heat exchange with the ground. It has not been tried.
-3. **No change of the solver before the talk.** A fix would have to let the air escape or drain, which is a larger piece of work.
+1. **Keep the no-slip ground and a first cell of 50 mm** for the results of #15 and [#16](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/16), and state the air as a known limitation.
+   The 2 mm first cell is not used for results, because of the false sheet.
+2. **The size of the bias depends on the time and the front.**
+   The 5–8 % above is for the planar Step 5 mesh, the central viscosity, the 0.25 m front and 60 s.
+   It does not carry over to the distance of #16, which is set in the first seconds (3.5–6 s in the 50 mm wedges).
+   At those times the wetted fronts of Step 5 scatter around the no-slip one:
+
+   | 0.25 m front, wetted against no-slip (0.05 m first cell, central) | 3 s | 5 s | 8 s | 10 s | 60 s |
+   |---|---|---|---|---|---|
+   | f = a₁⁴ | 0 % | −3.5 % | −0.4 % | +1.5 % | −5.1 % |
+   | f = a₁¹⁶ | 0 % | −5.2 % | −1.3 % | −5.3 % | −8.3 % |
+
+   A few percent of the front is a larger part of the distance of #16, which is a difference of two large lengths.
+   The definition of that distance uses the 0.25 m front, with the 0.1 m front as a range ([#16](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/16)).
+3. **In the viscous stage of the wedge the bias is estimated, not run.**
+   A slip length b = Δy₁ (1/a₁ − 1) raises the flux of a film of depth h by 1 + 3b/h, and the radial front moves as the flux to the power 1/8 (planar: 1/5).
+   With the a₁ of the 50 mm wedges this gives 1.1 %, 2.6 % and 3.0 % at 60 s (low, central, high) and 0.9 % and 3.4 % at 600 s (central, high).
+   It says nothing about the first 10 s.
+4. **No heat exchange with the ground in the VOF runs** ([#7](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/7)).
+   Besides the air, a 50 mm cell cannot resolve the thermal layer (8 mm at 600 s): in the rest layer of [#7](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/7) it takes 9 % of the exact heat at 60 s and 28 % at 600 s.
+   A finer cell brings the false sheet back.
+   The cooling by the ground is computed separately, by the 1D column ([[ADR-0001|ADR-0001-Cooling-check-with-a-1D-column]]).
+   The idea of 2026-12-11, taking the temperature of the lowest molasses for the exchange, is dropped.
+5. **No change of the solver before the talk.** A fix would have to let the air escape or drain, which is a larger piece of work.
 
 ## Limits
 
-- The 5–8 % are for the Step 5 geometry, the central viscosity and 60 s only; neither the wedge of #15 nor the other viscosities were run with a wetted ground.
+- The 5–8 % are for the Step 5 geometry, the central viscosity, the 0.25 m front and 60 s only; neither the wedge of #15 nor the other viscosities were run with a wetted ground.
 - The wetted runs are not a reference solution. They depend on n, and n was not calibrated.
 - Some air entrainment at a front this fast may be real. The runs cannot tell: they do not resolve a thin air film or its break-up into bubbles.
 - A thin film of molasses laid on the ground beforehand, isoAdvector and square cells near the ground, all listed in #6, were not tried.
