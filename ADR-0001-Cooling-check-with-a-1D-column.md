@@ -1,6 +1,7 @@
 - **Status:** Accepted
 - **Date:** 2026-11-28
 - **Decided by:** Syota Sasaki; drafted with AI assistance
+- **Updated:** 2026-12-15, see [Update of 2026-12-15](#update-of-2026-12-15); the sections above are the record of 2026-11-28
 - **Issues:** [#9](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/9) (the column model), [#7](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/7) (tasks before computing the cooling), [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6) (air trapped under the current)
 
 ## Decision
@@ -82,6 +83,16 @@ A lubrication model of the current whose fluidity follows the temperature in eac
 - If the column shows little thickening within the hours of the rescue for plausible thicknesses, that is the result; the check is not meant to confirm the claim.
 - The ground cooling of the talk comes from the column, so [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6) stays a documented limitation until after the talk.
 - A surface heat flux in the VOF solver (option 2) waits until after the talk.
+
+## Update of 2026-12-15
+
+- The talk was moved to 2027-01-23.
+- The heat exchange in the VOF runs, at the ground and at the free surface, was dropped on 2026-12-13 ([#7](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/7#issuecomment-7674432569), closed); the cooling comes from the column only.
+- The column served as the reference of the rest layer on granite ([PR #14](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/14)): on the same cells the VOF solver agrees with it to 7·10⁻⁶ K from 60 s on (README, [Heat exchange with the ground: a layer at rest](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#heat-exchange-with-the-ground-a-layer-at-rest)).
+  The conduction check across the free surface (Context, the conductivity of a face between molasses and air) was not run.
+- [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6) was closed on 2026-12-13 as a known limitation ([[Air under the molasses|Air-under-the-molasses]]).
+- The first minutes of July are the wedge variants `jul-andrade` (6.7 Pa s) and `jul-bs78` (8.0 Pa s), which change only μ₀ and keep the January temperatures ([PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21)); no VOF run at the July temperatures was made.
+- The slides of Sharp et al. were read on 2026-12-11 ([[Prior work on the flood|Prior-work-on-the-flood]]).
 
 ## References
 

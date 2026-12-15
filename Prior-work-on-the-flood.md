@@ -12,7 +12,7 @@ Each reference at the end says whether it was read in full, read in part, or onl
 - **One numerical simulation of the flood with visible results was found**: a self-published video by Steven N. Ward (UC Santa Cruz, 2017), with the topography and the buildings of 1919. It names neither its method nor its viscosity. No VOF, SPH or CFD study of the flood was found.
 - **The 35 mph (15.6 m/s) is a historical estimate, not a computed or measured speed.** Sharp et al. show that a gravity current can reach it without an explosion.
 - **The published numbers disagree.** The wave height ranges from 8 ft to 27 m, and two widely copied figures (11 mph and 27 m) are errors.
-- **Our viscosity is higher than theirs.** Sharp et al. measured about 4 Pa s at 10 °C and used 6–30 Pa s at collapse. Our variants are 20, 55 and 200 Pa s. See [What this means for this project](#what-this-means-for-this-project).
+- **Our first three viscosities were higher than theirs; four thinner ones now cover their range.** Sharp et al. measured about 4 Pa s at 10 °C and used 6–30 Pa s at collapse. Our variants were 20, 55 and 200 Pa s, and since [PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21) (2026-12-15) also 3.7, 6, 6.7 and 8.0 Pa s. See [What this means for this project](#what-this-means-for-this-project).
 
 ## Overview
 
@@ -198,10 +198,11 @@ The initial condition for the flow: a tank 50 ft (15 m) high, 90 ft (27 m) acros
 
 These are observations, not decisions.
 
-- **Viscosity.** Our `low`, `central` and `high` (20, 55 and 200 Pa s at 10 °C) lie above the 3.7 Pa s that Sharp et al. measured at 10 °C. Only `low` lies inside their 6–30 Pa s. Our values come from sugar-industry correlations for 76–80 % dry substance, and their sample has an unknown solids content, so neither is the 1919 molasses. A variant at about 6 Pa s, which would cover their range, is planned once the air under the current ([#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6)) is settled.
+- **Viscosity.** Our `low`, `central` and `high` (20, 55 and 200 Pa s at 10 °C) lie above the 3.7 Pa s that Sharp et al. measured at 10 °C. Only `low` lies inside their 6–30 Pa s. Our values come from sugar-industry correlations for 76–80 % dry substance, and their sample has an unknown solids content, so neither is the 1919 molasses.
+  Since [PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21) four thinner variants, run for the real tank, cover the gap: `jan-sharp-exp2` (3.7 Pa s, their Exp 2 at 10 °C), `jan-sharp-est` (6 Pa s, the low end of their range) and two July values, `jul-andrade` (6.7 Pa s) and `jul-bs78` (8.0 Pa s) (README, [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses)).
 - **Temperature dependence.** Exp 2 rises by a factor of 3.9 from 10 to 0 °C, which is B ≈ 1.06 × 10⁴ K. We use 8.5 × 10³ K, from the factor of 3 in the press release. Both are inside our range of 7 × 10³–1.2 × 10⁴ K.
 - **Newtonian law.** n ≈ 0.93 supports it better than the n = 0.75–0.84 on [[Molasses properties|Molasses-properties]].
-- **Transition.** Their formula gives 40, 28 and 19 s for our three variants (ρ = 1430 kg/m³, 8,700 m³), all well inside the 600 s runs.
+- **Transition.** Their formula gives 40, 28 and 19 s for `low`, `central` and `high`, and 70, 60, 57 and 54 s for the four thinner variants (3.7, 6, 6.7 and 8.0 Pa s; ρ = 1430 kg/m³, 8,700 m³), all well inside the 600 s runs.
 - **Comparison data.** The radii of Sharp et al. fit the axisymmetric wedge. Ward's areas include buildings and the harbour, which the wedge does not.
 
 ## How the survey was done

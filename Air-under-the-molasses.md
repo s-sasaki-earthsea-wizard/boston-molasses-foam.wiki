@@ -128,7 +128,8 @@ The numbers on this page come from session scripts that are not in the repositor
 
 ## Result with a first cell of 2 mm
 
-The real tank of [#15](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/15) (draft [PR #17](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/17), here at [commit e81e985](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/e81e985069d0dfa9f18a0ad24dcf7d9dd0b82f2f) or one with the same solver) has a mesh with a first cell of 2 mm by default.
+The real tank of [#15](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/15) was first meshed with a first cell of 2 mm (here at [commit e81e985](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/e81e985069d0dfa9f18a0ad24dcf7d9dd0b82f2f) or one with the same solver).
+Since the decision below its default is 50 mm (`TANK_DY1`, [PR #17](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/17), merged on 2026-12-14).
 
 ![Liquid fraction in the lowest 0.4 m of three tank slices at 20 s. First cell 50 mm, no-slip: a blunt front at 230 m. First cell 2 mm, no-slip: the body ends at 212 m, and a separate sheet that does not touch the ground reaches 340 m. First cell 2 mm with the slip that depends on the liquid fraction: a continuous sheet above a film of air reaches the outlet at 400 m](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/air/sheet.png)
 
@@ -163,7 +164,7 @@ Proposed on 2026-12-11 and decided on 2026-12-13.
    The 2 mm first cell is not used for results, because of the false sheet.
 2. **The size of the bias depends on the time and the front.**
    The 5–8 % above is for the planar Step 5 mesh, the central viscosity, the 0.25 m front and 60 s.
-   It does not carry over to the distance of #16, which is set in the first seconds (3.5–6 s in the 50 mm wedges).
+   It does not carry over to the distance of #16, which is set in the first seconds: at a reaction time of 1.5 s the 0.25 m front comes closest at 3.5–8.5 s in the seven 50 mm wedges (README, [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-escape-distance-16)).
    At those times the wetted fronts of Step 5 scatter around the no-slip one:
 
    | 0.25 m front, wetted against no-slip (0.05 m first cell, central) | 3 s | 5 s | 8 s | 10 s | 60 s |

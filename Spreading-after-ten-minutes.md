@@ -2,7 +2,7 @@ Why the VOF runs of Step 5 stop at 600 s: after ten minutes the 2D current only 
 This page shows that the runs follow that law by 600 s, what it gives over the hours that the [[1D cooling column|Cooling-column-results]] covers, and what it leaves out.
 The runs and Huppert's (1982) solution are those of [[Spreading stage|Spreading-stage]], where the solution is derived.
 
-**Status (2026-11-29).**
+**Status (2026-11-29; links to the real tank and to #19 added on 2026-12-15, numbers unchanged).**
 No new VOF run was made for this page.
 The numbers come from the outputs at 120 and 600 s of the three Step 5 runs (`case-step5-low`, `case-step5-central`, `case-step5-high`, made at [commit ac3e70a](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82) as on [[Spreading stage|Spreading-stage]]), evaluated with `post.analytic` at [commit 44db6d2](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/44db6d28798b0148cf5f8c2baced7a0e80f45b37/post/analytic.py#L93-L146); they are a session calculation, not in the repository.
 The viscosity ratios of the column come from [`docs/cooling/summary.json` of commit 7145e20](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7145e205cbc07cff7d7e797cec9b1e2dc4e96d58/docs/cooling/summary.json).
@@ -109,6 +109,7 @@ Because x_N ∝ ν^{−1/5}, the viscosity moves the front much less than it mov
 
 - **The season.** With the start temperatures of the column (the air at 12:40 + 5 °C: 11.2 °C on 15 January 1919, 31.4 °C on 15 July) and B = 8.5·10³ K, the start viscosity is 7.26 times lower in July, and the front at a given time 1.49 times longer.
   Against the 55 Pa s at 10 °C of the VOF runs, the factor is 1.52.
+  The real tank was run at the July value as the wedge variant `jul-andrade` (6.7 Pa s; README, [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses)); a radial current depends on ν only as ν^{−1/8}.
 - **Cooling over the evening.** If the viscosity changes in time but is the same everywhere, the lubrication equation keeps its form in the time τ = ∫₀ᵗ ν₀/ν(t′) dt′, so x_N = η_N (g A³ τ / 3ν₀)^{1/5}.
   Taking ν/ν₀ as the flow-weighted viscosity ratio of the column (base runs; the viscosity of a uniform layer that carries the same flux in a slow gravity-driven flow) from the collapse to 00:40 gives:
 
@@ -129,12 +130,13 @@ What it changes is how stiff the molasses becomes at the bottom and at the surfa
 ## What the t^{1/5} law leaves out
 
 - **A Newtonian current never stops.**
-  What stops a real one, such as a yield stress, surface tension once the layer is millimetres thin (the capillary length of the molasses is about 2 mm, [`scripts/set_step.sh` L117](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/44db6d28798b0148cf5f8c2baced7a0e80f45b37/scripts/set_step.sh#L117)) or cooling, is in neither Huppert's solution nor the runs.
+  What stops a real one, such as a yield stress, surface tension once the layer is millimetres thin (the capillary length of the molasses is about 2 mm, [`scripts/set_step.sh` L117](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/44db6d28798b0148cf5f8c2baced7a0e80f45b37/scripts/set_step.sh#L117)) or cooling, is in neither Huppert's solution nor the runs; whether cold molasses stays Newtonian over these hours is [#19](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/19).
 - **The bottom is flat, horizontal and no-slip.**
-  The air trapped under the current in the runs acts like a slip layer, estimated at 2–5 % on the front ([Spreading stage, Air under the current](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/wiki/Spreading-stage#air-under-the-current)) and at 5–8 % or less from test runs of the central variant at 60 s ([[Air under the molasses|Air-under-the-molasses]], [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6)).
+  The air trapped under the current in the runs acts like a slip layer, estimated at 2–5 % on the front ([Spreading stage, Air under the current](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/wiki/Spreading-stage#air-under-the-current)) and at 5–8 % or less from test runs of the central variant at 60 s ([[Air under the molasses|Air-under-the-molasses]], [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6), closed on 2026-12-13 as a known limitation).
 - **The slice is 2D.**
   It keeps the area per unit width.
   A current of fixed volume V that spreads radially grows as r_N = 0.894 (g V³ t / 3ν)^{1/8} and thins as t^{−1/4}, so it slows down sooner; the constant was derived here in the same way as the 2D one.
+  The wedges of the real tank ([#15](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/15); README, [The real tank: results](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-results)) spread this way and are 7–8 % ahead of that current at 600 s; this page has not been extended to them.
   The real flood ran into streets, buildings and the harbour.
 - **The volume is fixed.**
   Nothing leaves the current, which holds in the runs only while the front is inside the 400 m domain.

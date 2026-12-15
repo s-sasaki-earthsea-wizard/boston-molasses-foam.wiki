@@ -1,7 +1,7 @@
 This page collects literature values for the liquid properties of Step 4 (molasses) and records where each number comes from.
 It was written to replace the placeholder values of plausible magnitude that `scripts/set_step.sh` used for Step 4.
 The values in the last section were applied to [`scripts/set_step.sh`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/ed1fc7dfc4d02d08e120491a110c1a723413210b/scripts/set_step.sh#L78-L108) on 2026-11-27 (branch `feature/molasses-properties`, [commit ed1fc7d](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ed1fc7dfc4d02d08e120491a110c1a723413210b)).
-The runs of Steps 4 and 5 in the [README](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/4c2c0647784b97a0fac17452f6559e47f84875fe/README.md#molasses-property-sources) use them.
+The runs of Steps 4 and 5 and of the real tank in the [README](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#molasses-property-sources) use them.
 
 The survey was done on 2026-11-27.
 On 2026-12-11 the slides of Sharp, Kennedy & Rubinstein (2016) were found and their measurements added; the values for Step 4 were not changed.
@@ -351,14 +351,15 @@ The runs and their results are in the README: [The real tank: thinner molasses](
 - **Other molasses data not used.**
   - Bhamidipati et al. (2011) measured blackstrap molasses with an ARES rheometer, but the paper is closed access and was not read.
   - Bofo et al. (2016) cover only 20–70 °Brix, below blackstrap.
-- **Shear thinning.** The measurements at 30 °C show n ≈ 0.8, while Sharp et al. give n ≈ 0.93 and the APS press release calls the effect "extremely small" at flood temperatures. Entrained air could explain part of the difference; this is not resolved.
+- **Shear thinning.** The measurements at 30 °C show n ≈ 0.8, while Sharp et al. give n ≈ 0.93 and the APS press release calls the effect "extremely small" at flood temperatures. Entrained air could explain part of the difference; this is not resolved, and whether it matters over the hours after the flood is [#19](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/19).
 - **Below 0 °C.** One Arrhenius constant underestimates the thickening, as Sharp et al. point out. This matters only for runs long enough to cool the liquid below freezing.
+  The 1D cooling column is such a run: its January surfaces reach −5.1 °C in the base runs, so its viscosity ratios there are underestimated (README, [Cooling over hours](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#cooling-over-hours-1d-column)).
 
 ## References
 
 Event and temperature dependence:
 
-- Sharp, N., Kennedy, J., & Rubinstein, S. (2016). *In a sea of sticky molasses: The physics of the Boston Molasses Flood.* 69th Annual Meeting of the APS Division of Fluid Dynamics, Portland, OR, abstract L27.00008. <https://meetings-archive.aps.org/dfd/2016/l27/8> (abstract page read; the abstract text is truncated there). [Slides](https://www.dropbox.com/s/soi8dqlzfmd1q0q/NSharp_APS2016_Molasses.pptx?dl=0), linked from [Sharp's CV](http://nicolesharp.com/about/cvresume/) (read in full)
+- Sharp, N., Kennedy, J., & Rubinstein, S. (2016). *In a sea of sticky molasses: The physics of the Boston Molasses Flood.* 69th Annual Meeting of the APS Division of Fluid Dynamics, Portland, OR, abstract L27.00008. [Abstract](https://web.archive.org/web/20210224012110/http://meetings.aps.org/Meeting/DFD16/Session/L27.8) (archived copy, read in full; the current page <https://meetings-archive.aps.org/dfd/2016/l27/8> truncates it). [Slides](https://www.dropbox.com/s/soi8dqlzfmd1q0q/NSharp_APS2016_Molasses.pptx?dl=0), linked from [Sharp's CV](http://nicolesharp.com/about/cvresume/) (read in full)
 - American Physical Society (2016). *Molasses Creates a Stick Situation [sic]: Physics Meets History in Study of the Boston Molasses Flood of 1919.* Press release, 21 November 2016. [PDF](https://higherlogicdownload.s3.amazonaws.com/APS/22d184d0-d6d2-4493-97da-847d341d3d82/UploadedImages/Documents/Molasses-Creates-a-Stick-Situation.pdf) (read in full)
 - Fishwick, T. (2018). A sticky problem – new light shone on Boston's great molasses spillage. *Loss Prevention Bulletin*, 264, 24–28. IChemE. [PDF](https://www.icheme.org/media/7207/lpb264_pg24.pdf) (read in full)
 - NOAA Regional Climate Centers, Applied Climate Information System (ACIS). Daily maximum, minimum and mean temperature of the threaded record "Boston Area" (`BOSthr`), 10–17 January 1919, queried on 2026-11-27 from <https://data.rcc-acis.org/StnData>. Threaded records (ThreadEx) are maintained by the Northeast Regional Climate Center. No terms-of-use or citation page could be read on rcc-acis.org.

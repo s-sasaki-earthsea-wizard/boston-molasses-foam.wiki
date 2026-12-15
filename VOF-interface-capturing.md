@@ -1,5 +1,7 @@
 This page explains the terms behind the free-surface part of `interThermalFoam`: VOF, MULES, interface compression (`cAlpha`) and isoAdvector. It also records why the case uses `cAlpha 0.5`. It was written right after the surface-ripple investigation in [PR #1](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/1), so that the reasoning is not lost.
 
+**Status (2026-10-27, written for the water runs of Steps 1–2; notes on Steps 4–5 and the real tank added on 2026-12-15).**
+
 Statements about OpenFOAM's behaviour were checked against the v2312 sources in the project's Docker image (`boston-molasses-foam/openfoam:v2312`). Source paths are relative to `/usr/lib/openfoam/openfoam2312`, so they can be checked again.
 
 ## In short
@@ -68,6 +70,7 @@ F_f = F_f^{\mathrm{low}} + \lambda_f \left(F_f^{\mathrm{high}} - F_f^{\mathrm{lo
 The limiter λ_f is chosen per face. No cell may leave the range set by its neighbours, nor the global bounds 0 and 1.
 
 Small excursions remain, and they are normal. The run logs here show `Min(alpha.water)` ≈ −5e-5 and `Max(alpha.water)` ≈ 1 + 3e-5. Growth to 1e-3 or more would signal trouble.
+In the reference runs of the README α stays within [−3.9·10⁻⁵, 1 + 4.3·10⁻⁵] (Steps 1–4) and [−6.1·10⁻⁶, 1 + 1.7·10⁻⁴] (Step 5); on 1 mm bottom cells at rest it reached 1.81 when the last pressure corrector stopped after 0 iterations (README, [Heat exchange with the ground: a layer at rest](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#heat-exchange-with-the-ground-a-layer-at-rest)).
 
 The settings in this case are in `case/system/fvSolution` under `solvers/"alpha.water.*"`, except where noted:
 
@@ -170,6 +173,9 @@ v2312 also offers two variants. Both are read in `src/finiteVolume/cfdTools/gene
 
 The price is a wider interface: 2–3 cells instead of 1–2. In a layer only 1–2 cells deep, the peak α inside the layer drops below 1. This is acceptable for the water baseline. Molasses on a bottom-refined mesh may need the sharper option below.
 
+Step 5 and the real tank later ran on bottom-refined meshes with `cAlpha 0.5`.
+There the problem was air trapped under the molasses, not the width of the interface; [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6) was closed on 2026-12-13 as a known limitation, without a change of the solver ([[Air under the molasses|Air-under-the-molasses]]).
+
 ## isoAdvector (geometric VOF)
 
 isoAdvector (Roenby, Bredmose & Jasak 2016) keeps the α field, but computes the α face fluxes geometrically instead of algebraically. In each time step, for every interface cell, it:
@@ -221,6 +227,8 @@ It is worth doing at either of two points:
 
 - before the bottom-friction study, which has to tell physical roll waves apart from numerical ripples (with friction, Fr ≈ 4 > 2 allows roll waves), or
 - when molasses needs a sharp, thin layer.
+
+Neither has led to a port so far: with #6 the project decided on 2026-12-13 not to change the solver before the talk.
 
 ## One-fluid formulation and the mixture temperature
 

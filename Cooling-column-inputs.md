@@ -41,6 +41,7 @@ Where a range is given, the sensitivity runs vary the value over it, one input a
 | Air over the hours (run condition) | 15 January: the Globe readings, linear between them and held at 31 °F after midnight; 15 July: the hourly normals, linear | |
 
 - The VOF runs of Steps 4 and 5 started the molasses at 10 °C; the column does not use that value.
+  The July variants of the real tank, `jul-andrade` and `jul-bs78`, take μ₀ at 31.4 °C, the July start of the column, but keep the January temperatures ([[Molasses properties|Molasses-properties]]).
 
 ## Time of the collapse
 
@@ -278,6 +279,7 @@ For a range, daily mean soil temperatures of the U.S. Climate Reference Network 
 - The 5 cm temperature was below 0 °C on 26 % of these days.
 - These are grass sites, often under snow, in today's climate; a cleared city street of 1919 with stone paving over a concrete base is a different surface.
 - Within 12 h heat penetrates about √(a t) ≈ 0.26 m into granite (a = 1.6·10⁻⁶ m²/s, computed here), so the upper few decimetres matter most.
+- A street warmed by the sun before the spill, warmer near its surface than below, is not modelled ([#10](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/10), open).
 
 ## Credits and licences
 

@@ -40,6 +40,8 @@ Multiplied by the viscosity at the start it gives Pa s:
 | central, 55 Pa s | 48.5 Pa s | 6.67 Pa s |
 | high, 200 Pa s | 176 Pa s | 24.3 Pa s |
 
+The real tank was run at July values as two wedge variants that change only μ₀ and keep the January temperatures: `jul-andrade`, 6.7 Pa s, the central μ₀ carried to 31.4 °C as in this table, and `jul-bs78`, 8.0 Pa s, Broadfoot & Steindl at 31.4 °C (README, [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses)).
+
 Four measures of the layer:
 
 - **surface**: at the free surface;
@@ -193,10 +195,13 @@ Fluxes out of the surface of a 10 cm layer [W/m²]; the absorbed sun is a gain:
   The July base runs extrapolate B to 19.6–58.2 °C.
   The summary flags each run below and above the range (`below_fit_range`, `above_fit_range`).
 - The surface is a flat liquid; a crust, frost or the foam of the flood is not modelled.
+- The molasses is Newtonian at every temperature; whether it stays so at the temperatures and stresses of these hours is open ([#19](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/19)).
+- The thicknesses stand for parts of the spread: the wedges of the real tank are 0.13–0.44 m deep on the axis at 600 s and thinner towards their edge (README, [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses)).
 - The tank's molasses at 5 °C above the air is an assumption (see [Cooling column inputs, Temperature of the molasses in the tank](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/wiki/Cooling-column-inputs#temperature-of-the-molasses-in-the-tank)).
 
 ## Revisions
 
+- 2026-12-15: links to the July wedge variants, #19 and the depths of the real tank added; nothing recomputed.
 - 2026-12-11: the [heat maps](#heat-maps-of-the-12-h) of [#12](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/12) added; nothing else changed.
 - 2026-11-29, after the review of [#11](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/11): outputs of `3671e3f`, with the same viscosity ratios and doubling times as `f01febf`.
   The first version rounded some values of `summary.json`, given to three digits, a second time; they are now rounded from the unrounded results: ×1.72 and ×2.55 for 10 cm in January (was ×1.73, ×2.54), ×1.62 for the July contact (×1.61), 43 min after sunset (42 min), ×4.46 in the table of the paths (×4.47), and in the sensitivity table, beside the base row, eight cells of July and the January albedo 0.10 at 00:40 (×2.55, was ×2.56).
