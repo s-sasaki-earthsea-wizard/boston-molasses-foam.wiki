@@ -1,7 +1,7 @@
 This page records the evaluation of Step 5, the spreading of the molasses after the dam-break wave.
 Step 4 stops at 20 s because the layer is then only one or two cells thick on its 0.5 m mesh (README, [Known limitations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/README.md#known-limitations)); Step 5 continues on a longer domain with cells that are ten times thinner near the bottom.
 
-**Status (2026-11-28; the section [The real tank (#15)](#the-real-tank-15) added on 2026-12-14, its thinner molasses on 2026-12-15).**
+**Status (2026-11-28; the section [The real tank (#15)](#the-real-tank-15) added on 2026-12-14, its thinner molasses on 2026-12-15, the clip of its collapse on 2026-12-16).**
 The three viscosity variants ran to 600 s on the Step 5 mesh, and the central variant ran to 120 s on a coarser mesh as a mesh check.
 The runs are those of `make run-step5` at [commit ac3e70a](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82) on branch `feature/step5-spreading` ([PR #5](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/5)).
 Numbers and figures come from `post/metrics.py` at [commit 7ff074b](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/7ff074b7567de22f2f024e62f7a9cef74bb2864f), after the review of PR #5 and the merge of the review fixes of #4, unless a section says otherwise; the case and the solver are the same at both commits.
@@ -325,6 +325,9 @@ The wedge also ran for 600 s with the four [thinner variants](https://github.com
 *Fronts at 0.1 m and depth profiles of the seven wedges, from 3.7 Pa s (lightest) to 200 Pa s (darkest); x is the radius. Read the two together: the front at 0.1 m is not the edge of the layer, which keeps moving out after the front goes back. Copies of `docs/media/{fronts,profiles}-tank-thin.svg` at [8ca0404](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/docs/media).*
 
 The distance from the tank at which a runner just escapes these fronts is in the README, [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-escape-distance-16).
+
+The first 10 s of the `central` and `jan-sharp-exp2` wedges are a clip in the README, [The real tank: the collapse (#13)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/fbc221b65e87c040bf3e08f1a5572143ffc721d9/README.md#the-real-tank-the-collapse-13) ([PR #24](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/24)): side view at true scale, the liquid coloured by speed, with the speed of the front at 0.1 m against the 35 mph.
+It is drawn from reruns of 0–30 s written every 0.02 s; at the times both write over 0–10 s, their fronts at 0.1 m are within one cell (3.7 Pa s) and two cells (55 Pa s) of the 600 s runs, with the same peak speeds.
 
 ## Open points
 

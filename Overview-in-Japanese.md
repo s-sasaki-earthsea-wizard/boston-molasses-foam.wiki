@@ -2,8 +2,9 @@
 流体力学や数値計算に詳しくなくても読めるように書きましたが、わかりやすさのために数字や結論を曲げてはいません。
 数字にはすべて出どころがあり、詳しい根拠は英語の [README](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md) とこの Wiki の各ページにあります。
 
-**このページの版（2026-12-15）.**
+**このページの版（2026-12-16）.**
 本文の数字は、main の [b74bdf4](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/b74bdf4f373dc362bf5b451a4ec9930e65a1df23) の README と、この Wiki の各ページから取りました。
+「崩れる最初の10秒を動画で見る」だけは、main の [fbc221b](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/fbc221b65e87c040bf3e08f1a5572143ffc721d9) の README から取りました。
 このページのために新しい計算はしていません。
 このページは AI の支援を受けて書きました。
 
@@ -321,6 +322,21 @@ Ward（2017）の動画のシミュレーションでは、浸水した面積が
 - **Sharp らのモデルとは、7通りの粘度で両側にまたがります.** 35秒の先端は high（200 Pa·s）で 74.9 m、3.7 Pa·s で 137.4 m です。粘性のモデル（77 m）は high に近く、さらさらな4通りは慣性のモデル（118 m）より先まで届いています。
 - **Ward の浸水面積を円にした半径（25〜80 m）は、両方がそろう3〜312秒の6つの時刻で、すべての wedge より手前です.** Ward の最後の時刻（612秒）は、計算の終わり（600秒）より後です。 ただし Ward の計算には建物や丘や港があり、浸水した場所がタンクを中心とする円になるとは限らないので、同じものを比べているわけではありません。
 
+### 崩れる最初の10秒を動画で見る
+
+> 動画は README の [The real tank: the collapse (#13)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/fbc221b65e87c040bf3e08f1a5572143ffc721d9/README.md#the-real-tank-the-collapse-13) にあり（[PR #24](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/24)）、下の GIF は `docs/media/collapse-tank.gif` のコピーです（fbc221b）。
+
+![タンクが崩れてからの10秒を横から見た動画。上が central（55 Pa·s）、下が 3.7 Pa·s の wedge で、縦と横の縮尺は同じ。高さ 15 m の糖蜜が崩れて広がり、4秒で深さ 2 m 未満、10秒で薄い層になって、深さ 0.1 m の先端はタンクの中心から 83 m と 119 m に届く。下のグラフは先端の速さで、3.7 Pa·s だけが2〜3.5秒のあいだ時速35マイルの線を超える](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/tank/collapse-tank.gif)
+
+*上の2段は糖蜜の断面で、色は流れる速さ（濃いほど速く、秒速 0〜20 m）、破線はタンクの壁、黒い三角は深さ 0.1 m の先端です。
+縦と横の縮尺が同じなので、4秒を過ぎると層は線のように薄く見えます。
+下のグラフは上の速さの表と同じ定義の先端の速さ（0.5 秒ごとの平均）で、時計の時刻までに終わった区間は濃い線、その先は薄い線です。
+黒い横線が時速 35 マイル（秒速 15.6 m）です。*
+
+この動画のために、最初の30秒だけを 0.02 秒ごとに保存して計算し直しました。
+保存の時刻に合わせて計算の時間の刻みが変わるので、元の600秒の計算とまったく同じにはなりません。
+それでも、0.5 秒ごとに比べた深さ 0.1 m の先端の差はセル1〜2個ぶん（約 0.5〜1 m）以内で、一番速いときの速さと、時速35マイルを超える時間は同じでした。
+
 ## 結果4：走って逃げ切れたか
 
 > 結果は README の [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-escape-distance-16) にあり（[PR #22](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/22) で main に入りました）、数字はその表と同じです。
@@ -519,7 +535,7 @@ issue #6 はこの扱いで閉じました。
 
 ## これからやること
 
-- 発表用に、糖蜜の計算のアニメーションを作ります（[issue #13](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/13)）。
+- 発表用の動画のうち、崩れる最初の10秒（[上の動画](#崩れる最初の10秒を動画で見る)）はできました。次は、10分間の広がりを上から見た動画を作ります（[issue #13](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/13)）。
 - 冷えた糖蜜が何時間たっても「ふつうの液体」のままでいるかを、文献で確かめます（[issue #19](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/19)）。
 
 さらさらな4通り（3.7〜8.0 Pa·s）の計算（[PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21)）と、走って逃げ切れる距離（[issue #16](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/16)、[PR #22](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/22)）は 2026-12-15 に終わり、上の結果3と結果4に入れました。
