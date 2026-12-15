@@ -310,6 +310,16 @@ On a first cell of 2 mm the wedge rides on a film of air and a thin sheet reache
 
 The wedge is a tank that opens on all sides at once, without buildings or streets.
 
+**Thinner molasses ([PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21)).**
+The wedge also ran for 600 s with the four [thinner variants](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/wiki/Molasses-properties#thinner-variants), 3.7–8.0 Pa s (README, [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses)).
+
+- **Farther early.** At 30 s their front at 0.1 m is at 126–139 m, against 108 m for the low wedge.
+- **The fronts stop measuring the reach.** The layer thins below the thresholds: no column is 0.25 m deep after 9.5–10.5 s, and the axis is 0.13–0.17 m deep at 600 s. The front at 0.1 m then goes back (at 3.7 Pa s from 140.5 m at 20.5 s to 117.1 m at 600 s) while the edge of the layer moves on, so neither front gives the distance reached late in these runs.
+- **Volume.** A dilute layer (α of the order of 10⁻³) runs ahead along the bottom and leaves through the outlet at 200 m; 0.99 % of the volume is gone by 600 s at 3.7 Pa s, and the outflow summed from the written liquid fluxes matches the loss.
+- **Mesh.** With Δx halved for 60 s at 3.7 Pa s, the front at 0.25 m moves by −0.9 to +2.9 % (3–9.5 s) and the front at 0.1 m by −1.5 to +2.8 % (3–60 s).
+
+The distance from the tank at which a runner just escapes these fronts is in the README, [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-escape-distance-16).
+
 ## Open points
 
 - The air at the bottom: its cause is known, and a wall condition tried against it is not a fix ([[Air under the molasses|Air-under-the-molasses]]). Not tried: a thin pre-wetting film, isoAdvector, flatter or squarer bottom cells. [#6](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/6).

@@ -5,13 +5,14 @@ The runs of Steps 4 and 5 in the [README](https://github.com/s-sasaki-earthsea-w
 
 The survey was done on 2026-11-27.
 On 2026-12-11 the slides of Sharp, Kennedy & Rubinstein (2016) were found and their measurements added; the values for Step 4 were not changed.
+On 2026-12-15 four thinner viscosity variants (3.7–8.0 Pa s) were added for Steps 4 and 5 and the real tank; see [Thinner variants](#thinner-variants).
 Each reference at the end says whether it was read in full, read in part, or only cited through another source.
 Tabulated values were computed from the formulas on this page.
 
 ## In short
 
 - **No source describes the 1919 molasses itself.** It was cane blackstrap (final) molasses, stored for distillation into industrial alcohol. Its dry substance, purity and viscosity were not published. All values below are for cane final molasses in general.
-- **Viscosity is the dominant uncertainty.** Correlations and measurements for final molasses give roughly 10–70 Pa s at 20 °C and 20–200 Pa s at 10 °C, depending mainly on the dry substance. The former placeholder `mu0 = 5 Pa s` (at 20 °C) was at or below the low end. The one measurement made for the flood is lower still: about 3.7 Pa s at 10 °C (Sharp et al.).
+- **Viscosity is the dominant uncertainty.** Correlations and measurements for final molasses give roughly 10–70 Pa s at 20 °C and 20–200 Pa s at 10 °C, depending mainly on the dry substance. The former placeholder `mu0 = 5 Pa s` (at 20 °C) was at or below the low end. The one measurement made for the flood is lower still: about 3.7 Pa s at 10 °C (Sharp et al.). Four thinner variants, 3.7–8.0 Pa s, cover this end since 2026-12-15 ([Thinner variants](#thinner-variants)).
 - **The temperature dependence is better constrained.** Sharp, Kennedy & Rubinstein (2016) report that cooling blackstrap molasses from 10 to 0 °C triples its viscosity. In the solver's Andrade law this is B ≈ 8.5 × 10³ K, about 15 % below the former placeholder `B = 1.0e4 K`. Their plotted measurements give B ≈ 1.06 × 10⁴ K over the same 10 degrees.
 - **Density, specific heat and conductivity are known to about 10 %.** Sugar-industry correlations give ρ ≈ 1430 kg/m³, Cp ≈ 2.0–2.1 kJ/kg/K and κ ≈ 0.30–0.32 W/m/K at 80 % solids and 0–20 °C. The former placeholders for Cp (2300) and κ (0.35) were 10–15 % too high.
 - **Surface tension does not matter on this mesh.** The capillary length is about 2 mm, far below the 0.5 m cells.
@@ -320,10 +321,31 @@ Because μ0 is uncertain by a factor of about 3, Step 4 has three variants, sele
 B and the other properties are the same in all three; B hardly matters until cooling is resolved.
 At 20 °C the three variants correspond to about 7, 20 and 70 Pa s.
 
+### Thinner variants
+
+The three variants leave out the thin end of the measurements: Sharp et al.'s 3.7 Pa s and the lower part of their 6–30 Pa s.
+Four thinner variants cover it since [PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21) (merged on 2026-12-15).
+Steps 4 and 5 and the real tank accept them; Steps 1–3 refuse them.
+They are named `<month>-<source>` and answer two questions: how thin the January molasses could have been, and how thin it would be on a hot day.
+The July values are taken at 31.4 °C, the start of the summer day of the cooling column: the air at 12:40 (26.4 °C, hourly normals of Boston Logan) plus 5 °C ([[Cooling column inputs|Cooling-column-inputs]]).
+
+| Variant | μ0 [Pa s] | Basis |
+|---|---|---|
+| `jan-sharp-exp2` | 3.7 | Sharp et al. (2016), slides, Exp 2 at 10 °C and 1.5 s⁻¹, read off the plot (about 3.2 Pa s at 10 s⁻¹ with n = 0.93) |
+| `jan-sharp-est` | 6 | Sharp et al. (2016), slides, the low end of their 6–30 Pa s for the molasses at the collapse; the slides do not give the basis of this range |
+| `jul-bs78` | 8.0 | Broadfoot & Steindl at 31.4 °C with the inputs of `central` (DS 78 %, P 40 %, 10 s⁻¹); within Shah's (2017) measurements at 30 °C, 6.6–17.8 Pa s at 10 s⁻¹ near 81 Brix |
+| `jul-andrade` | 6.7 | `central` (55 Pa s at 10 °C) moved to 31.4 °C with B = 8.5 × 10³ K; an extrapolation, since B is fitted at 0–10 °C (B from 7 × 10³ to 1.2 × 10⁴ K gives 9.7 to 2.8 Pa s) |
+
+Only μ0 changes.
+The July variants keep the January temperatures (liquid at 10 °C, air at 4 °C), so μ0 stays the viscosity at the start in every variant.
+That suffices here: in the 600 s real-tank runs the thin variants cool by at most 0.008 K, so the starting viscosity sets the flow.
+The values are in [`scripts/set_step.sh`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/scripts/set_step.sh#L142-L156) (comments) and [L164–L170](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/scripts/set_step.sh#L164-L170); `tests/test_viscosity_variants.py` checks the two July values against the Andrade law and the Broadfoot & Steindl correlation.
+The runs and their results are in the README: [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses) and [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-escape-distance-16).
+
 ## Open points
 
 - **Composition of the 1919 molasses.** No dry substance or purity was found for the Boston molasses. Trade statements such as a 79.5 Brix price basis were found only in secondary sources and were not verified.
-- **Sharp et al. (2016) data.** Read off the plots of the slides; no table, no solids content and no paper were found. The variants of Step 4 start at 20 Pa s and miss the lower part of their 6–30 Pa s; a variant at about 6 Pa s is planned.
+- **Sharp et al. (2016) data.** Read off the plots of the slides; no table, no solids content and no paper were found. The three variants of Step 4 start at 20 Pa s and miss the lower part of their 6–30 Pa s; the [thinner variants](#thinner-variants) cover it since 2026-12-15.
 - **Original papers not read.** Broadfoot & Steindl (1980), Rouillard & Koenig (1980), Rouillard (1985), Watson (1986), Hugot (1972) and Janovskii & Archangelskii (1928) were not obtained. Their formulas come from Rackemann (2005) and Shah (2017).
 - **Inconsistent citations.** The two theses give different volumes for the same papers: Rackemann gives 7 and Shah 17 for Broadfoot & Steindl (1980), and Rackemann gives 24 and Shah 54 for Rouillard & Koenig (1980).
 - **Other molasses data not used.**
