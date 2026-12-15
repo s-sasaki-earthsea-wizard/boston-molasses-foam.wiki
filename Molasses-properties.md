@@ -6,6 +6,7 @@ The runs of Steps 4 and 5 and of the real tank in the [README](https://github.co
 The survey was done on 2026-11-27.
 On 2026-12-11 the slides of Sharp, Kennedy & Rubinstein (2016) were found and their measurements added; the values for Step 4 were not changed.
 On 2026-12-15 four thinner viscosity variants (3.7–8.0 Pa s) were added for Steps 4 and 5 and the real tank; see [Thinner variants](#thinner-variants).
+On the same day a figure of the sources against the seven variants was added there ([PR #23](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/23)).
 Each reference at the end says whether it was read in full, read in part, or only cited through another source.
 Tabulated values were computed from the formulas on this page.
 
@@ -339,8 +340,15 @@ The July values are taken at 31.4 °C, the start of the summer day of the coolin
 Only μ0 changes.
 The July variants keep the January temperatures (liquid at 10 °C, air at 4 °C), so μ0 stays the viscosity at the start in every variant.
 That suffices here: in the 600 s real-tank runs the thin variants cool by at most 0.008 K, so the starting viscosity sets the flow.
-The values are in [`scripts/set_step.sh`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/scripts/set_step.sh#L142-L156) (comments) and [L164–L170](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/scripts/set_step.sh#L164-L170); `tests/test_viscosity_variants.py` checks the two July values against the Andrade law and the Broadfoot & Steindl correlation.
+The values are in [`scripts/set_step.sh`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/scripts/set_step.sh#L142-L156) (comments) and [L164–L170](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/scripts/set_step.sh#L164-L170); `tests/test_viscosity_variants.py` checks the two July values against the Andrade law and the Broadfoot & Steindl correlation; the correlation is [`broadfoot_steindl_viscosity`](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/796dfb6634e3577e591c31523f6e0c57838b5bbe/cooling/properties.py#L94) in `cooling/properties.py`, and a test reproduces the [table above](#broadfoot--steindl-1980-correlation) with it.
 The runs and their results are in the README: [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses) and [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-escape-distance-16).
+
+![Viscosity against temperature on a log scale: the three rheometer runs of Sharp et al. fall from 139 Pa s at −15 °C to 3.7 Pa s at 10 °C; the Broadfoot & Steindl curves for 76, 78 and 80 % dry substance pass through 20, 54 and 173 Pa s at 10 °C; Shah's four samples near 81 Brix lie at 6.6–17.8 Pa s at 30 °C; the seven variants of the runs lie at 10 °C between 3.7 and 200 Pa s](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/properties/viscosity-sources.svg)
+
+*The sources of this page against temperature (left) and the seven variants the runs start from, all at 10 °C (right).
+The open circles at 31.4 °C are the sources of the two July variants, which the runs apply at 10 °C.
+Sharp et al. at 1.5 s⁻¹, read off their slides; the correlation and Shah's samples at 10 s⁻¹.
+Copied from the README (`make readme-viscosity`, `cooling/viscosity_sources.py`).*
 
 ## Open points
 

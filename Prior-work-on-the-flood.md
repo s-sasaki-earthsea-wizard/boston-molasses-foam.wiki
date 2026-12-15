@@ -2,6 +2,7 @@ This page surveys what has been published about the fluid mechanics of the Bosto
 It also covers the structural analysis of the tank where that sets the initial condition of the flow.
 
 The survey was done on 2026-12-11.
+On 2026-12-15 the real-tank runs of this project were set beside it; see [The runs of this project against the prior work](#the-runs-of-this-project-against-the-prior-work).
 Each reference at the end says whether it was read in full, read in part, or only cited through another source.
 "Not found" on this page means that the searches described under [How the survey was done](#how-the-survey-was-done) did not find it, not that it does not exist.
 
@@ -10,7 +11,7 @@ Each reference at the end says whether it was read in full, read in part, or onl
 - **No peer-reviewed paper on the flow of the flood was found.** The central work is a 13-minute conference talk: Sharp, Kennedy & Rubinstein (2016). Most later articles on the physics draw on it, so they do not confirm it independently.
 - **The slides of that talk are public and hold most of the numbers that the abstract and the press leave out**: the front-speed estimates (15.5 and 17 m/s), the measured viscosity against temperature, the power-law index (n ≈ 0.93) and the transition from inertia to viscosity (35–60 s).
 - **One numerical simulation of the flood with visible results was found**: a self-published video by Steven N. Ward (UC Santa Cruz, 2017), with the topography and the buildings of 1919. It names neither its method nor its viscosity. No VOF, SPH or CFD study of the flood was found.
-- **The 35 mph (15.6 m/s) is a historical estimate, not a computed or measured speed.** Sharp et al. show that a gravity current can reach it without an explosion.
+- **The 35 mph (15.6 m/s) is a historical estimate, not a computed or measured speed.** Sharp et al. show that a gravity current can reach it without an explosion. In the real-tank runs of this project the front spreading in every direction reaches it only at 20 Pa s and below, for 0.5–1.5 s in the first 3.5 s ([below](#the-runs-of-this-project-against-the-prior-work)).
 - **The published numbers disagree.** The wave height ranges from 8 ft to 27 m, and two widely copied figures (11 mph and 27 m) are errors.
 - **Our first three viscosities were higher than theirs; four thinner ones now cover their range.** Sharp et al. measured about 4 Pa s at 10 °C and used 6–30 Pa s at collapse. Our variants were 20, 55 and 200 Pa s, and since [PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21) (2026-12-15) also 3.7, 6, 6.7 and 8.0 Pa s. See [What this means for this project](#what-this-means-for-this-project).
 
@@ -185,9 +186,33 @@ The initial condition for the flow: a tank 50 ft (15 m) high, 90 ft (27 m) acros
 - **Huppert & Simpson (1980)**, peer-reviewed, and **von Kármán (1940)**, a lecture printed in a journal: the front of an inertial gravity current.
 - **Bougouin & Lacaze (2022)**, peer-reviewed, simulations and experiments: between the inertial and the viscous slumping of a dam-break column there is a transient regime, for Re ≳ 10, in which the front overshoots and then slows down strongly. None of the studies of the flood uses it, and it addresses the gap at 35 s above.
 
+## The runs of this project against the prior work
+
+Added on 2026-12-15 from the real-tank runs of the repository, README [The real tank: front speed and prior work](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/796dfb6634e3577e591c31523f6e0c57838b5bbe/README.md#the-real-tank-front-speed-and-prior-work) ([PR #23](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/23)).
+The wedge is the tank spreading in every direction on open, flat ground; the slice is the planar current from the same tank.
+The speed is that of the farthest front so far over each written interval of 0.5 s, so it comes in steps of 1.02 m/s.
+
+![Front speed against time over the first 12 s at depths of 0.25 m (top) and 0.1 m (bottom): the wedges peak at 14–17 m/s between 1.5 and 3.5 s and slow down after that; the slice reaches 20–21 m/s and stays above the 35 mph line at 15.6 m/s from 1 to 6 s, below Ritter's 24.2 m/s](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/tank/front-speed-tank.svg)
+
+*Front speed of the seven wedges, from 3.7 Pa s (lightest) to 200 Pa s (darkest), and of the central slice (dashed), against the 35 mph, the two estimates of the slides (band) and Ritter's planar speed.
+Copied from the README (`make readme-prior`, `post/prior_work.py`).*
+
+- **The 35 mph is a peak of the first seconds.** The wedges peak at 14.2–17.3 m/s, of the size of the two estimates on the slides (15.5 and 17.0 m/s). They reach 15.6 m/s only at 20 Pa s and below, for 0.5–1.5 s between 2 and 3.5 s, when the front at a depth of 0.1 m is 23–49 m from the tank wall.
+- **The slice holds it longer.** It stays above 15.6 m/s from 1 to 6 s, peaking at 20.3 and 21.3 m/s. A street of constant width would spread more like the slice, open ground like the wedge; the runs have neither the streets nor the buildings of 1919.
+- **How long is not robust; the peak is.** With the cells halved along the ground, the peaks hold within 0.51 m/s, but the time above 15.6 m/s doubles at 3.7 Pa s.
+
+![Radius of the front at a depth of 0.1 m against time on a log scale from 0.5 s to 3 h: the wedges rise to 74–139 m by 30 s and are at 95–127 m at 600 s; the inertial radius of the slides of 118 m at 35 s and their viscous radii of 77, 141 and 160 m at 35 s, 1 h and 2.8 h; Ward's equivalent radii of 25–80 m lie below every wedge](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/tank/radius-prior-work.svg)
+
+*Radius of the front at a depth of 0.1 m of the seven wedges against the radii of the slides (triangle: inertial; circles: viscous) and the radius of a circle with Ward's flooded area (squares), all read off as in the tables above.
+Copied from the README.*
+
+- **Sharp et al.** At 35 s the wedges are 74.9–137.4 m from the axis, from 200 down to 3.7 Pa s. They span the viscous (77 m) and the inertial (118 m) radius of the slides; the four thin variants are beyond both.
+- **Ward.** The radius of a circle with his flooded area, 25–80 m, is behind every wedge at every time. His flow meets buildings, Copps Hill and the harbour, and its area need not be a circle around the tank, so the two are not like for like.
+- **Later times.** The runs end at 600 s, and the front at 0.1 m of the thin runs goes back after 20–25 s, so they say nothing about the viscous radii at 1 and 2.8 h.
+
 ## What is still open
 
-1. **The speed of the front against time.** Sharp et al. give the start and the slow end; Ward gives averages. No source gives the front through the transition.
+1. **The speed of the front against time.** Sharp et al. give the start and the slow end; Ward gives averages. No source gives the front through the transition. The real-tank runs of this project give it for open, flat ground ([above](#the-runs-of-this-project-against-the-prior-work)), with nothing published to check it against.
 2. **A comparison with the accounts that has numbers.** No source found gives an error.
 3. **The molasses of 1919.** Its solids content and viscosity are unknown; the only rheometry for the flood is three runs that differ by a factor of 3.
 4. **Cooling of the spilled layer.** It is asserted everywhere and calculated nowhere that we found, apart from this project.
@@ -203,7 +228,7 @@ These are observations, not decisions.
 - **Temperature dependence.** Exp 2 rises by a factor of 3.9 from 10 to 0 °C, which is B ≈ 1.06 × 10⁴ K. We use 8.5 × 10³ K, from the factor of 3 in the press release. Both are inside our range of 7 × 10³–1.2 × 10⁴ K.
 - **Newtonian law.** n ≈ 0.93 supports it better than the n = 0.75–0.84 on [[Molasses properties|Molasses-properties]].
 - **Transition.** Their formula gives 40, 28 and 19 s for `low`, `central` and `high`, and 70, 60, 57 and 54 s for the four thinner variants (3.7, 6, 6.7 and 8.0 Pa s; ρ = 1430 kg/m³, 8,700 m³), all well inside the 600 s runs.
-- **Comparison data.** The radii of Sharp et al. fit the axisymmetric wedge. Ward's areas include buildings and the harbour, which the wedge does not.
+- **Comparison data.** The radii of Sharp et al. fit the axisymmetric wedge. Ward's areas include buildings and the harbour, which the wedge does not. At 35 s the wedges span the two radii of Sharp et al., and they lie beyond Ward's equivalent radii at every time ([above](#the-runs-of-this-project-against-the-prior-work)).
 
 ## How the survey was done
 
