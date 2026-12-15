@@ -1,9 +1,9 @@
 このページは、このリポジトリを初めて見る人に向けて、何を計算していて、ここまでにどんな結果が出ているのかを日本語で解説します。
 流体力学や数値計算に詳しくなくても読めるように書きましたが、わかりやすさのために数字や結論を曲げてはいません。
-数字にはすべて出どころがあり、詳しい根拠は英語の [README](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md) とこの Wiki の各ページにあります。
+数字にはすべて出どころがあり、詳しい根拠は英語の [README](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md) とこの Wiki の各ページにあります。
 
 **このページの版（2026-12-15）.**
-本文の数字は、main の [8ca0404](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/8ca04041452fd1d0114eaa7df8f3d462a8ab761c) の README と、この Wiki の各ページから取りました。
+本文の数字は、main の [b74bdf4](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/b74bdf4f373dc362bf5b451a4ec9930e65a1df23) の README と、この Wiki の各ページから取りました。
 このページのために新しい計算はしていません。
 このページは AI の支援を受けて書きました。
 
@@ -147,17 +147,17 @@ OpenFOAM に入っている標準の計算プログラム（ソルバ）interFoa
 
 ## 結果1：最初の20秒（波の段階）
 
-![Step 2 の水のダム崩壊のアニメーション（0〜15秒、実時間）。上から、速さで色分けした液体、温度で色分けした液体、液体の深さと Ritter の解の比較](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/docs/media/dambreak-step2.gif)
+![Step 2 の水のダム崩壊のアニメーション（0〜15秒、実時間）。上から、速さで色分けした液体、温度で色分けした液体、液体の深さと Ritter の解の比較](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/docs/media/dambreak-step2.gif)
 
 *Step 2（水、温度の計算あり）の0〜15秒を実時間で再生したものです。
 上から、速さで色分けした液体、温度で色分けした液体、深さの分布と Ritter の解の比較です。
-README の [Animations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#animations) にパネルの読み方があります。*
+README の [Animations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#animations) にパネルの読み方があります。*
 
-![液体の先端の位置と時間の関係（20秒まで）。摩擦のない Ritter の先端がいちばん速く、水がそれに近く、糖蜜は粘いものほど遅い。約3秒までは全部がほぼ重なっている](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/docs/media/fronts-step4.svg)
+![液体の先端の位置と時間の関係（20秒まで）。摩擦のない Ritter の先端がいちばん速く、水がそれに近く、糖蜜は粘いものほど遅い。約3秒までは全部がほぼ重なっている](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/docs/media/fronts-step4.svg)
 
 *液体の先端（深さ 0.25 m 以上ある一番遠い位置）の時間変化です。
 x = 0 は左端の壁で、液柱の端は x = 12 m です。
-README の [Reference runs](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#reference-runs) の図をそのまま使っています。*
+README の [Reference runs](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#reference-runs) の図をそのまま使っています。*
 
 | | 水（Step 1） | 糖蜜 low（20 Pa·s） | 糖蜜 central（55 Pa·s） | 糖蜜 high（200 Pa·s） |
 |---|---|---|---|---|
@@ -184,10 +184,10 @@ README の [Reference runs](https://github.com/s-sasaki-earthsea-wizard/boston-m
 
 Step 5 では、計算領域を 400 m に延ばし、底の近くのセルを高さ 5 cm に細かくして、600秒（10分）まで計算しました。
 
-![先端の位置と時間の関係（600秒まで）。崩れた直後に一気に進み、30秒を過ぎるとゆっくり這うように進む。3通りの糖蜜とも、Huppert の解（点線）より先を進みながら、だんだん近づいていく](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/docs/media/fronts-step5.svg)
+![先端の位置と時間の関係（600秒まで）。崩れた直後に一気に進み、30秒を過ぎるとゆっくり這うように進む。3通りの糖蜜とも、Huppert の解（点線）より先を進みながら、だんだん近づいていく](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/docs/media/fronts-step5.svg)
 
 *Step 5 の先端（深さ 0.25 m 以上）を、Ritter の解と、同じ量の液体の Huppert の解（点線、同じく深さ 0.25 m の位置）と比べた図です。
-README の [Step 5: spreading stage](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#step-5-spreading-stage) の図です。*
+README の [Step 5: spreading stage](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#step-5-spreading-stage) の図です。*
 
 | | low（20 Pa·s） | central（55 Pa·s） | high（200 Pa·s） |
 |---|---|---|---|
@@ -214,7 +214,7 @@ README の [Step 5: spreading stage](https://github.com/s-sasaki-earthsea-wizard
 
 ## 結果3：実際のタンクの大きさで
 
-> 結果は README の [The real tank: results](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-results) にまとめてあり（[PR #17](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/17) で main に入りました）、数字はその表と同じです。
+> 結果は README の [The real tank: results](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-results) にまとめてあり（[PR #17](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/17) で main に入りました）、数字はその表と同じです。
 > 図は `docs/media/*-tank.svg` のコピーです（2026-12-14 に `make readme-tank` で作り直し、バイト単位で同じことを確認）。
 
 Step 1〜5 の液柱は幅 12 m（左右対称なので全体では 24 m）、高さ 12 m でしたが、実際のタンクは半径 13.7 m、糖蜜の深さ 14.9 m です（[issue #15](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/15)）。
@@ -258,7 +258,7 @@ Ward（2017）の動画のシミュレーションでは、浸水した面積が
 
 ### もっとさらさらな糖蜜（3.7〜8.0 Pa·s）
 
-> 結果は README の [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses) にあり（[PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21) で main に入りました）、数字はその表と同じです。
+> 結果は README の [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-thinner-molasses) にあり（[PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21) で main に入りました）、数字はその表と同じです。
 > 図は `docs/media/fronts-tank-thin.svg` のコピーです。
 
 さらさらな4通りの糖蜜も、wedge で600秒まで計算しました。
@@ -283,7 +283,7 @@ Ward（2017）の動画のシミュレーションでは、浸水した面積が
 
 ### 速さと広がりを、記録や他の研究と比べる
 
-> 結果は README の [The real tank: front speed and prior work](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/796dfb6634e3577e591c31523f6e0c57838b5bbe/README.md#the-real-tank-front-speed-and-prior-work) にあり（[PR #23](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/23)）、数字はその表と同じです。
+> 結果は README の [The real tank: front speed and prior work](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-front-speed-and-prior-work) にあり（[PR #23](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/23)）、数字はその表と同じです。
 > 図は `docs/media/front-speed-tank.svg` と `docs/media/radius-prior-work.svg` のコピーです。
 
 当時の記録にある「時速 35 マイル（秒速 15.6 m）の波」は推定で、測った値ではありません（[[先行研究の調査（英語）|Prior-work-on-the-flood]]）。
@@ -309,21 +309,21 @@ Ward（2017）の動画のシミュレーションでは、浸水した面積が
 - **時速35マイルは、円く広がる計算では最初の数秒のピークでした.** 粘度 20 Pa·s 以下のときだけ、崩れて2〜3.5秒のあいだに 0.5〜1.5 秒、秒速 15.6 m を超えます。そのとき深さ 0.1 m の先端は、タンクの壁から 23〜49 m のところです。55 Pa·s と 200 Pa·s は一度も超えません。
 - **一番速いときの速さは、Sharp らの見積もり（秒速 15.5〜17.0 m）と同じくらいです.**
 - **まっすぐ広がる slice は、1〜6秒のあいだずっと超えています.** 四方に広がらないぶん薄くなりにくいためです。道幅の変わらない通りを流れたなら slice に、ひらけた場所なら wedge に近いはずですが、1919年の街並みは計算に入っていません。
-- **何秒続いたかは、あまり確かではありません.** セルを半分にしても一番速いときの速さは 0.5 m/s 以内しか変わりませんが、秒速 15.6 m を超える時間は約2倍に延びました（3.7 Pa·s）。
+- **何秒続いたかは、あまり確かではありません.** 保存の間隔を 0.5 秒のままセルを半分にすると、一番速いときの速さは 0.5 m/s 以内しか変わりませんが、秒速 15.6 m を超える時間は 3.7 Pa·s で2倍に延びました。速さは保存の間隔ごとの平均なので、間隔の区切り方によっても変わります。
 - 先端がこの速さで走るのは、[結果4](#結果4走って逃げ切れたか) で逃げる人に先端が一番近づく 3.5〜4.5 秒の少し前です。
 
-![深さ 0.1 m の先端のタンクの中心からの距離と時間の関係（横軸は対数、0.5秒〜3時間）。wedge は30秒までに 74〜139 m に達し、600秒では 95〜127 m。Sharp らのスライドの慣性のモデルは35秒で 118 m、粘性のモデルは35秒・1時間・2.8時間で 77・141・160 m。Ward の浸水面積を円にした半径は 25〜80 m で、どの wedge よりも手前](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/tank/radius-prior-work.svg)
+![深さ 0.1 m の先端のタンクの中心からの距離と時間の関係（横軸は対数、0.5秒〜3時間）。wedge は30秒までに 74〜139 m に達し、600秒では 95〜127 m。Sharp らのスライドの慣性のモデルは35秒で 118 m、粘性のモデルは35秒・1時間・2.8時間で 77・141・160 m。Ward の浸水面積を円にした半径は 25〜80 m で、両方がそろう時刻ではどの wedge よりも手前](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/tank/radius-prior-work.svg)
 
 *深さ 0.1 m の先端の、タンクの中心からの距離です。
 三角は Sharp らの慣性のモデル、白丸は粘性のモデル、四角は Ward の動画の浸水面積を同じ面積の円にしたときの半径で、どれも図や動画から読み取った値です。
 計算は600秒（10分）までです。*
 
 - **Sharp らのモデルとは、7通りの粘度で両側にまたがります.** 35秒の先端は high（200 Pa·s）で 74.9 m、3.7 Pa·s で 137.4 m です。粘性のモデル（77 m）は high に近く、さらさらな4通りは慣性のモデル（118 m）より先まで届いています。
-- **Ward の浸水面積を円にした半径（25〜80 m）は、どの時刻でもすべての wedge より手前です.** ただし Ward の計算には建物や丘や港があり、浸水した場所がタンクを中心とする円になるとは限らないので、同じものを比べているわけではありません。
+- **Ward の浸水面積を円にした半径（25〜80 m）は、両方がそろう3〜312秒の6つの時刻で、すべての wedge より手前です.** Ward の最後の時刻（612秒）は、計算の終わり（600秒）より後です。 ただし Ward の計算には建物や丘や港があり、浸水した場所がタンクを中心とする円になるとは限らないので、同じものを比べているわけではありません。
 
 ## 結果4：走って逃げ切れたか
 
-> 結果は README の [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-escape-distance-16) にあり（[PR #22](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/22) で main に入りました）、数字はその表と同じです。
+> 結果は README の [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-escape-distance-16) にあり（[PR #22](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/22) で main に入りました）、数字はその表と同じです。
 > 図は `docs/media/escape-runner.svg` と `docs/media/escape-curve.svg` のコピーです。
 
 タンクが壊れた瞬間に、タンクの壁から距離 d のところにいた人を考えます（[issue #16](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/16)）。
@@ -392,16 +392,16 @@ d_min より遠くにいれば逃げ切れて、ちょうど d_min だと、あ�
 層全体の粘りには「流れで重み付けした粘度」を使います。
 これは、層がゆっくり流れるときに、層全体としてどれくらい流れにくいかを表すもので、流れのずれが大きい底のほうを重く数えます。
 
-![厚さ 10 cm の層の12時間のアニメーション（左が1919年1月15日、右が7月15日）。時刻と高さに対する粘度と温度の地図、層全体の粘度、糖蜜に入る熱の内訳](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/docs/media/cooling-heatmap.gif)
+![厚さ 10 cm の層の12時間のアニメーション（左が1919年1月15日、右が7月15日）。時刻と高さに対する粘度と温度の地図、層全体の粘度、糖蜜に入る熱の内訳](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/docs/media/cooling-heatmap.gif)
 
 *厚さ 10 cm の層の基本ケースで、1秒が25分にあたります。
 色はそれぞれの日の最初の値と比べた倍率なので、同じ色でも1月と7月で粘度そのものは違います。
 温度の地図には、地面の表面から深さ 10 cm までも入れてあります。
 詳しい読み方は [[冷え方の結果（英語）|Cooling-column-results]] にあります。*
 
-![層全体の粘度（上）と表面の粘度（下）が最初の何倍になったかの時間変化。左が1月、右が7月。1月の薄い層は日没のころに2倍を超え、どちらの日も表面は日没後に2倍を超える](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/docs/media/cooling-viscosity.svg)
+![層全体の粘度（上）と表面の粘度（下）が最初の何倍になったかの時間変化。左が1月、右が7月。1月の薄い層は日没のころに2倍を超え、どちらの日も表面は日没後に2倍を超える](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/boston-molasses-foam/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/docs/media/cooling-viscosity.svg)
 
-*README の [Cooling over hours: 1D column](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#cooling-over-hours-1d-column) の図です。*
+*README の [Cooling over hours: 1D column](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#cooling-over-hours-1d-column) の図です。*
 
 ### わかったこと
 
@@ -558,7 +558,7 @@ issue #6 はこの扱いで閉じました。
 
 ## もっと詳しく知りたい人へ（英語）
 
-- [README](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md)：計算の設定、動かし方、結果の表、既知の限界（[Known limitations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#known-limitations)）
+- [README](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md)：計算の設定、動かし方、結果の表、既知の限界（[Known limitations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#known-limitations)）
 - [[Prior work on the flood|Prior-work-on-the-flood]]：先行研究と、公表された数字の食い違い
 - [[Molasses properties|Molasses-properties]]：糖蜜の物性値とその出典、さらさらな4通りの粘度の根拠（[Thinner variants](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/wiki/Molasses-properties#thinner-variants)）
 - [[Spreading stage|Spreading-stage]]：Step 5 と Huppert の解の比較、実タンクの計算（[The real tank (#15)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/wiki/Spreading-stage#the-real-tank-15)）
@@ -573,13 +573,13 @@ issue #6 はこの扱いで閉じました。
 このページの歴史的な記述と物性値は、次の資料によります。
 各資料をどこまで読んだかは、リンク先の Wiki ページの参考文献に書いてあります。
 
-- タンクの寸法：*Engineering News-Record*, 13 February 1919, p. 353（README の [The real tank](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank) から）
+- タンクの寸法：*Engineering News-Record*, 13 February 1919, p. 353（README の [The real tank](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank) から）
 - 場所と時刻：*Boston Daily Globe*, 16 January 1919; City of Boston, Public Works Department, *Annual Report* 1918（[[Cooling column inputs|Cooling-column-inputs]] から）
 - 犠牲者数：Futterman, A. (2026). In 1919, a deadly wave of molasses killed 21 people. *Popular Science*, 1 December 2026. <https://www.popsci.com/science/great-molasses-flood-boston/>
 - 糖蜜の種類と用途：Fishwick, T. (2018). *Loss Prevention Bulletin*, 264, 24–28; [[Molasses properties|Molasses-properties]]
 - 仮説と粘度の測定：Sharp, N., Kennedy, J., & Rubinstein, S. (2016). In a sea of sticky molasses: The physics of the Boston Molasses Flood. APS Division of Fluid Dynamics, abstract L27.00008（[要旨のアーカイブ](https://web.archive.org/web/20210224012110/http://meetings.aps.org/Meeting/DFD16/Session/L27.8)）、発表スライド、および米国物理学会のプレスリリース *Molasses Creates a Stick Situation*（2016年11月21日、[PDF](https://higherlogicdownload.s3.amazonaws.com/APS/22d184d0-d6d2-4493-97da-847d341d3d82/UploadedImages/Documents/Molasses-Creates-a-Stick-Situation.pdf)）
 - Ward, S. N. (2017). *Boston Molasses Flood.* Video. <https://www.youtube.com/watch?v=KC8dnmILOBg>
 - 50 m 走のタイム：出典：「令和7年度体力・運動能力調査」（スポーツ庁）、表-1-3（[PDF](https://www.mext.go.jp/sports/content/20261009-spt_kensport01-000052423_06.pdf)、2026年12月14日に利用）。7.40 秒と 9.12 秒を 7.4 秒と 9.1 秒に丸めて速さに換算したのは、このプロジェクトです。
-- 反応時間：Green, M. (2000), *Transportation Human Factors*, 2(3), 195–216（1.5 秒）; Tønnessen, E., Haugen, T. & Shalfawi, S. A. I. (2013), *J. Strength Cond. Res.*, 27(4), 885–892（0.2 秒）; AASHTO の停止視距離のブレーキ反応時間（2.5 秒、Texas Department of Transportation の *Roadway Design Manual* 4.11.1 から）。詳しくは README の [Data credits](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#data-credits)
+- 反応時間：Green, M. (2000), *Transportation Human Factors*, 2(3), 195–216（1.5 秒）; Tønnessen, E., Haugen, T. & Shalfawi, S. A. I. (2013), *J. Strength Cond. Res.*, 27(4), 885–892（0.2 秒）; AASHTO の停止視距離のブレーキ反応時間（2.5 秒、Texas Department of Transportation の *Roadway Design Manual* 4.11.1 から）。詳しくは README の [Data credits](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#data-credits)
 - Huppert, H. E. (1982). The propagation of two-dimensional and axisymmetric viscous gravity currents over a rigid horizontal surface. *J. Fluid Mech.*, 121, 43–58.
-- 気象と地面のデータの出典とライセンス：README の [Data credits](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#data-credits) と [[Cooling column inputs|Cooling-column-inputs]]
+- 気象と地面のデータの出典とライセンス：README の [Data credits](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#data-credits) と [[Cooling column inputs|Cooling-column-inputs]]

@@ -138,8 +138,8 @@ Values shown in the map clip on Ward's site (read off):
 | 5 min 12 s | 0.17 m/s | 0.24 m | 0.020 km² |
 | 10 min 12 s | 0.08 m/s | 0.28 m | 0.020 km² |
 
-- The clip does not label these values. "Mean" is our reading: the depth equals the second of the two displayed volumes divided by the area.
-- The last two rows do not agree. Depth times area is about 8,500 m³ at 52 s, 4,800 m³ at 5 min 12 s and 5,600 m³ at 10 min 12 s, and the volume on land is unlikely to grow again. One of the two was probably misread; not checked against the clip again.
+- The area of the table is the one the clip labels "Area Flooded". The clip shows a second, smaller area at the last two times, 0.013 and 0.006 km², and the mean depth goes with that one: their products, 3,120 and 1,680 m³, match the displayed volumes of 3,112 and 1,661 m³ to the rounding. This was read off by the [review of PR #23](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/23#discussion_r4929708901), not by us again.
+- "Mean" for the speed and the depth is our reading.
 - In the plotted cross-section the front covers about 16 m between 3 and 6 s, or 5–6 m/s. The colour scale of the map ends at 4 m/s, so the fastest speed elsewhere cannot be read.
 - The flooded area stops growing after about 4 minutes. A circle of 0.020 km² has a radius of 80 m.
 - The video states that "a time-dependent viscosity is not needed to explain the flood itself", and that cooling mattered for the rescue.
@@ -188,7 +188,7 @@ The initial condition for the flow: a tank 50 ft (15 m) high, 90 ft (27 m) acros
 
 ## The runs of this project against the prior work
 
-Added on 2026-12-15 from the real-tank runs of the repository, README [The real tank: front speed and prior work](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/796dfb6634e3577e591c31523f6e0c57838b5bbe/README.md#the-real-tank-front-speed-and-prior-work) ([PR #23](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/23)).
+Added on 2026-12-15 from the real-tank runs of the repository, README [The real tank: front speed and prior work](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-front-speed-and-prior-work) ([PR #23](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/23)).
 The wedge is the tank spreading in every direction on open, flat ground; the slice is the planar current from the same tank.
 The speed is that of the farthest front so far over each written interval of 0.5 s, so it comes in steps of 1.02 m/s.
 
@@ -199,16 +199,16 @@ Copied from the README (`make readme-prior`, `post/prior_work.py`).*
 
 - **The 35 mph is a peak of the first seconds.** The wedges peak at 14.2–17.3 m/s, of the size of the two estimates on the slides (15.5 and 17.0 m/s). They reach 15.6 m/s only at 20 Pa s and below, for 0.5–1.5 s between 2 and 3.5 s, when the front at a depth of 0.1 m is 23–49 m from the tank wall.
 - **The slice holds it longer.** It stays above 15.6 m/s from 1 to 6 s, peaking at 20.3 and 21.3 m/s. A street of constant width would spread more like the slice, open ground like the wedge; the runs have neither the streets nor the buildings of 1919.
-- **How long is not robust; the peak is.** With the cells halved along the ground, the peaks hold within 0.51 m/s, but the time above 15.6 m/s doubles at 3.7 Pa s.
+- **How long is not robust; the peak is.** With the cells halved along the ground and the written interval kept at 0.5 s, the peaks hold within 0.51 m/s, but the time above 15.6 m/s doubles at 3.7 Pa s. The time also depends on how the written intervals cut the motion, so this one check gives no bound on it.
 
-![Radius of the front at a depth of 0.1 m against time on a log scale from 0.5 s to 3 h: the wedges rise to 74–139 m by 30 s and are at 95–127 m at 600 s; the inertial radius of the slides of 118 m at 35 s and their viscous radii of 77, 141 and 160 m at 35 s, 1 h and 2.8 h; Ward's equivalent radii of 25–80 m lie below every wedge](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/tank/radius-prior-work.svg)
+![Radius of the front at a depth of 0.1 m against time on a log scale from 0.5 s to 3 h: the wedges rise to 74–139 m by 30 s and are at 95–127 m at 600 s; the inertial radius of the slides of 118 m at 35 s and their viscous radii of 77, 141 and 160 m at 35 s, 1 h and 2.8 h; Ward's equivalent radii of 25–80 m lie below every wedge at the times both cover](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/boston-molasses-foam/images/tank/radius-prior-work.svg)
 
 *Radius of the front at a depth of 0.1 m of the seven wedges against the radii of the slides (triangle: inertial; circles: viscous) and the radius of a circle with Ward's flooded area (squares), all read off as in the tables above.
 Copied from the README.*
 
 - **Sharp et al.** At 35 s the wedges are 74.9–137.4 m from the axis, from 200 down to 3.7 Pa s. They span the viscous (77 m) and the inertial (118 m) radius of the slides; the four thin variants are beyond both.
-- **Ward.** The radius of a circle with his flooded area, 25–80 m, is behind every wedge at every time. His flow meets buildings, Copps Hill and the harbour, and its area need not be a circle around the tank, so the two are not like for like.
-- **Later times.** The runs end at 600 s, and the front at 0.1 m of the thin runs goes back after 20–25 s, so they say nothing about the viscous radii at 1 and 2.8 h.
+- **Ward.** The radius of a circle with his flooded area, 25–80 m, is behind every wedge at the six times both cover, 3–312 s (at 312 s, 79.8 m against 89.7–127.8 m); his last time, 612 s, is after the runs end. His flow meets buildings, Copps Hill and the harbour, and its area need not be a circle around the tank, so the two are not like for like.
+- **Later times.** The runs end at 600 s, and the fronts at 0.1 m of the thin runs stop following the layer early: from 3.7 to 6.7 Pa s they go back after 20–25 s, and at 8.0 Pa s the front stands at 127.3 m from 43 s on. So they say nothing about the viscous radii at 1 and 2.8 h.
 
 ## What is still open
 
@@ -218,17 +218,18 @@ Copied from the README.*
 4. **Cooling of the spilled layer.** It is asserted everywhere and calculated nowhere that we found, apart from this project.
 5. **The opening of the tank.** The models found start from an instant release.
 6. **A resolved two-phase simulation.** None was found, so the VOF runs of this project have no direct counterpart to compare with.
+7. **Ward's area at 600 s.** The review of PR #23 saw an "Area Flooded" of 0.020 km² at 10 min 0 s of the clip, a time the runs cover. It is not in the comparison, because we have not read that frame ourselves ([thread](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/23#discussion_r4929708939)).
 
 ## What this means for this project
 
 These are observations, not decisions.
 
 - **Viscosity.** Our `low`, `central` and `high` (20, 55 and 200 Pa s at 10 °C) lie above the 3.7 Pa s that Sharp et al. measured at 10 °C. Only `low` lies inside their 6–30 Pa s. Our values come from sugar-industry correlations for 76–80 % dry substance, and their sample has an unknown solids content, so neither is the 1919 molasses.
-  Since [PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21) four thinner variants, run for the real tank, cover the gap: `jan-sharp-exp2` (3.7 Pa s, their Exp 2 at 10 °C), `jan-sharp-est` (6 Pa s, the low end of their range) and two July values, `jul-andrade` (6.7 Pa s) and `jul-bs78` (8.0 Pa s) (README, [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses)).
+  Since [PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21) four thinner variants, run for the real tank, cover the gap: `jan-sharp-exp2` (3.7 Pa s, their Exp 2 at 10 °C), `jan-sharp-est` (6 Pa s, the low end of their range) and two July values, `jul-andrade` (6.7 Pa s) and `jul-bs78` (8.0 Pa s) (README, [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-thinner-molasses)).
 - **Temperature dependence.** Exp 2 rises by a factor of 3.9 from 10 to 0 °C, which is B ≈ 1.06 × 10⁴ K. We use 8.5 × 10³ K, from the factor of 3 in the press release. Both are inside our range of 7 × 10³–1.2 × 10⁴ K.
 - **Newtonian law.** n ≈ 0.93 supports it better than the n = 0.75–0.84 on [[Molasses properties|Molasses-properties]].
 - **Transition.** Their formula gives 40, 28 and 19 s for `low`, `central` and `high`, and 70, 60, 57 and 54 s for the four thinner variants (3.7, 6, 6.7 and 8.0 Pa s; ρ = 1430 kg/m³, 8,700 m³), all well inside the 600 s runs.
-- **Comparison data.** The radii of Sharp et al. fit the axisymmetric wedge. Ward's areas include buildings and the harbour, which the wedge does not. At 35 s the wedges span the two radii of Sharp et al., and they lie beyond Ward's equivalent radii at every time ([above](#the-runs-of-this-project-against-the-prior-work)).
+- **Comparison data.** The radii of Sharp et al. fit the axisymmetric wedge. Ward's areas include buildings and the harbour, which the wedge does not. At 35 s the wedges span the two radii of Sharp et al., and they lie beyond Ward's equivalent radii at the six times both cover, 3–312 s ([above](#the-runs-of-this-project-against-the-prior-work)).
 
 ## How the survey was done
 

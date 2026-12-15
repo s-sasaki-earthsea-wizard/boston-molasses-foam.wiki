@@ -70,7 +70,7 @@ F_f = F_f^{\mathrm{low}} + \lambda_f \left(F_f^{\mathrm{high}} - F_f^{\mathrm{lo
 The limiter λ_f is chosen per face. No cell may leave the range set by its neighbours, nor the global bounds 0 and 1.
 
 Small excursions remain, and they are normal. The run logs here show `Min(alpha.water)` ≈ −5e-5 and `Max(alpha.water)` ≈ 1 + 3e-5. Growth to 1e-3 or more would signal trouble.
-In the reference runs of the README α stays within [−3.9·10⁻⁵, 1 + 4.3·10⁻⁵] (Steps 1–4) and [−6.1·10⁻⁶, 1 + 1.7·10⁻⁴] (Step 5); on 1 mm bottom cells at rest it reached 1.81 when the last pressure corrector stopped after 0 iterations (README, [Heat exchange with the ground: a layer at rest](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#heat-exchange-with-the-ground-a-layer-at-rest)).
+In the reference runs of the README α stays within [−3.9·10⁻⁵, 1 + 4.3·10⁻⁵] (Steps 1–4) and [−6.1·10⁻⁶, 1 + 1.7·10⁻⁴] (Step 5); on 1 mm bottom cells at rest it reached 1.81 when the last pressure corrector stopped after 0 iterations (README, [Heat exchange with the ground: a layer at rest](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#heat-exchange-with-the-ground-a-layer-at-rest)).
 
 The settings in this case are in `case/system/fvSolution` under `solvers/"alpha.water.*"`, except where noted:
 

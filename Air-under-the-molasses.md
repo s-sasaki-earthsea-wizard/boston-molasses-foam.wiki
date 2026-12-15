@@ -164,7 +164,7 @@ Proposed on 2026-12-11 and decided on 2026-12-13.
    The 2 mm first cell is not used for results, because of the false sheet.
 2. **The size of the bias depends on the time and the front.**
    The 5–8 % above is for the planar Step 5 mesh, the central viscosity, the 0.25 m front and 60 s.
-   It does not carry over to the distance of #16, which is set in the first seconds: at a reaction time of 1.5 s the 0.25 m front comes closest at 3.5–8.5 s in the seven 50 mm wedges (README, [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-escape-distance-16)).
+   It does not carry over to the distance of #16, which is set in the first seconds: at a reaction time of 1.5 s the 0.25 m front comes closest at 3.5–8.5 s in the seven 50 mm wedges (README, [The real tank: escape distance (#16)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-escape-distance-16)).
    At those times the wetted fronts of Step 5 scatter around the no-slip one:
 
    | 0.25 m front, wetted against no-slip (0.05 m first cell, central) | 3 s | 5 s | 8 s | 10 s | 60 s |

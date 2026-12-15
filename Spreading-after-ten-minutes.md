@@ -109,7 +109,7 @@ Because x_N ∝ ν^{−1/5}, the viscosity moves the front much less than it mov
 
 - **The season.** With the start temperatures of the column (the air at 12:40 + 5 °C: 11.2 °C on 15 January 1919, 31.4 °C on 15 July) and B = 8.5·10³ K, the start viscosity is 7.26 times lower in July, and the front at a given time 1.49 times longer.
   Against the 55 Pa s at 10 °C of the VOF runs, the factor is 1.52.
-  The real tank was run at the July value as the wedge variant `jul-andrade` (6.7 Pa s; README, [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-thinner-molasses)); a radial current depends on ν only as ν^{−1/8}.
+  The real tank was run at the July value as the wedge variant `jul-andrade` (6.7 Pa s; README, [The real tank: thinner molasses](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-thinner-molasses)); a radial current depends on ν only as ν^{−1/8}.
 - **Cooling over the evening.** If the viscosity changes in time but is the same everywhere, the lubrication equation keeps its form in the time τ = ∫₀ᵗ ν₀/ν(t′) dt′, so x_N = η_N (g A³ τ / 3ν₀)^{1/5}.
   Taking ν/ν₀ as the flow-weighted viscosity ratio of the column (base runs; the viscosity of a uniform layer that carries the same flux in a slow gravity-driven flow) from the collapse to 00:40 gives:
 
@@ -136,7 +136,7 @@ What it changes is how stiff the molasses becomes at the bottom and at the surfa
 - **The slice is 2D.**
   It keeps the area per unit width.
   A current of fixed volume V that spreads radially grows as r_N = 0.894 (g V³ t / 3ν)^{1/8} and thins as t^{−1/4}, so it slows down sooner; the constant was derived here in the same way as the 2D one.
-  The wedges of the real tank ([#15](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/15); README, [The real tank: results](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/8ca04041452fd1d0114eaa7df8f3d462a8ab761c/README.md#the-real-tank-results)) spread this way and are 7–8 % ahead of that current at 600 s; this page has not been extended to them.
+  The wedges of the real tank ([#15](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/15); README, [The real tank: results](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md#the-real-tank-results)) spread this way and are 7–8 % ahead of that current at 600 s; this page has not been extended to them.
   The real flood ran into streets, buildings and the harbour.
 - **The volume is fixed.**
   Nothing leaves the current, which holds in the runs only while the front is inside the 400 m domain.
