@@ -2,7 +2,7 @@
 流体力学や数値計算に詳しくなくても読めるように書きましたが、わかりやすさのために数字や結論を曲げてはいません。
 数字にはすべて出どころがあり、詳しい根拠は英語の [README](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/b74bdf4f373dc362bf5b451a4ec9930e65a1df23/README.md) とこの Wiki の各ページにあります。
 
-**このページの版（2026-12-26）.**
+**このページの版（2026-12-27）.**
 本文の数字は、main の [b74bdf4](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/b74bdf4f373dc362bf5b451a4ec9930e65a1df23) の README と、この Wiki の各ページから取りました。
 「崩れる最初の10秒を動画で見る」だけは、main の [fbc221b](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/fbc221b65e87c040bf3e08f1a5572143ffc721d9) の README から、「10分間の広がりを上から動画で見る」は、main の [d008eb2](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/tree/d008eb24d42a2beb9583d30ab14b52ac9ba19a49) の README と、その計算の結果から取りました。
 このページのために新しい計算はしていません。
@@ -569,10 +569,10 @@ issue #6 はこの扱いで閉じました。
 
 ## これからやること
 
-- 発表用の動画は、[崩れる最初の10秒](#崩れる最初の10秒を動画で見る)と[10分間の広がり](#10分間の広がりを上から動画で見る)の2本ができました。時間があれば、走って逃げる人を上から見た動画も作ります（[issue #13](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/13)）。
 - 冷えた糖蜜が何時間たっても「ふつうの液体」のままでいるかを、文献で確かめます（[issue #19](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/19)）。
 
 さらさらな4通り（3.7〜8.0 Pa·s）の計算（[PR #21](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/21)）と、走って逃げ切れる距離（[issue #16](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/16)、[PR #22](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/22)）は 2026-12-15 に終わり、上の結果3と結果4に入れました。
+発表用の動画は、[崩れる最初の10秒](#崩れる最初の10秒を動画で見る)と[10分間の広がり](#10分間の広がりを上から動画で見る)の2本が 2026-12-26 にそろいました（[issue #13](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/issues/13)）。
 
 ## 数字を引用するときは
 
