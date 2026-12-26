@@ -1,7 +1,7 @@
 This page records the evaluation of Step 5, the spreading of the molasses after the dam-break wave.
 Step 4 stops at 20 s because the layer is then only one or two cells thick on its 0.5 m mesh (README, [Known limitations](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/7ff074b7567de22f2f024e62f7a9cef74bb2864f/README.md#known-limitations)); Step 5 continues on a longer domain with cells that are ten times thinner near the bottom.
 
-**Status (2026-11-28; the section [The real tank (#15)](#the-real-tank-15) added on 2026-12-14, its thinner molasses on 2026-12-15, the clip of its collapse on 2026-12-16).**
+**Status (2026-11-28; the section [The real tank (#15)](#the-real-tank-15) added on 2026-12-14, its thinner molasses on 2026-12-15, the clip of its collapse on 2026-12-16, its spread from above with two more slices on 2026-12-26).**
 The three viscosity variants ran to 600 s on the Step 5 mesh, and the central variant ran to 120 s on a coarser mesh as a mesh check.
 The runs are those of `make run-step5` at [commit ac3e70a](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/ac3e70a0687ee4d6bdbd127635ad7e41b7b22e82) on branch `feature/step5-spreading` ([PR #5](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/5)).
 Numbers and figures come from `post/metrics.py` at [commit 7ff074b](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/commit/7ff074b7567de22f2f024e62f7a9cef74bb2864f), after the review of PR #5 and the merge of the review fixes of #4, unless a section says otherwise; the case and the solver are the same at both commits.
@@ -328,6 +328,22 @@ The distance from the tank at which a runner just escapes these fronts is in the
 
 The first 10 s of the `central` and `jan-sharp-exp2` wedges are a clip in the README, [The real tank: the collapse (#13)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/fbc221b65e87c040bf3e08f1a5572143ffc721d9/README.md#the-real-tank-the-collapse-13) ([PR #24](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/24)): side view at true scale, the liquid coloured by speed, with the speed of the front at 0.1 m against the 35 mph.
 It is drawn from reruns of 0–30 s written every 0.02 s; at the times both write over 0–10 s, their fronts at 0.1 m are within one cell (3.7 Pa s) and two cells (55 Pa s) of the 600 s runs, with the same peak speeds.
+
+**The spread from above, and slices at two more viscosities ([PR #26](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/pull/26)).**
+For a second clip the slice also ran for 600 s at 3.7 Pa s (`jan-sharp-exp2`) and 200 Pa s (`high`), on the same mesh as the central slice.
+The clip shows the wedges as discs and the slices as strips at 3.7, 55 and 200 Pa s over 0–600 s, coloured by depth (README, [The real tank: the spread from above (#13)](https://github.com/s-sasaki-earthsea-wizard/boston-molasses-foam/blob/d008eb24d42a2beb9583d30ab14b52ac9ba19a49/README.md#the-real-tank-the-spread-from-above-13)).
+Its labels are Japanese, as it is made for the slides of the talk; it is shown in [[Overview in Japanese|Overview-in-Japanese]].
+The runs compute the sections only: the discs and strips repeat h(r, t) around the axis and h(x, t) across.
+
+| Farthest front at 0.1 m so far, by 30 / 600 s [m] | 3.7 Pa s | 55 Pa s | 200 Pa s |
+|---|---|---|---|
+| Wedge | 140 / 140 | 91 / 110 | 74 / 95 |
+| Slice | > 400 / > 400 | 258 / 347 | 190 / 264 |
+
+The values at 600 s are those of the README; those at 30 s come from the same runs with the same definition (session script, not in the repository).
+
+- **The slice goes farther than the wedge at all three viscosities**, and it keeps going: from 30 to 600 s its front gains 89 m at 55 Pa s and 75 m at 200 Pa s, against 19 and 21 m for the wedge.
+- **The slice at 3.7 Pa s outgrows its domain.** Its front reaches the end at 400 m at about 24 s, and 46 % of the liquid has left by 600 s, so from then on the layer is shallower than in a longer domain, and the run gives no distance reached. The other five runs of the clip lose at most 1 %.
 
 ## Open points
 
